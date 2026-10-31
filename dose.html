@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dose da caneta: por que subir mais rápido não emagrece mais | Dr. Gabriel Baptista</title>
+<meta name="description" content="Por que a dose das canetas sobe de quatro em quatro semanas, o que acontece quando se acelera o escalonamento, por que a dose máxima não é a dose ideal e quais sinais pedem contato com o médico.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --iris:#16165c;
+    --iris-shadow:#232269;
+    --iris-glow:#403cd5;
+    --iris-pulse:#5350cc;
+    --iris-border:#4846c6;
+    --lilac:#b1a6f6;
+    --cyan:#00b1ff;
+    --cyan-soft:#59b4ff;
+    --mint:#00ffaa;
+    --white:#ffffff;
+    --pearl:#f4f4f6;
+    --ash:#d8d8e3;
+    --fog:#9494a9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--iris);
+    color:var(--white);
+    font-family:Manrope,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    position:relative;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 1.4rem;}
+  h1,h2,h3{font-weight:700;line-height:1.08;letter-spacing:-0.02em;text-wrap:balance;}
+  .eyebrow{font-weight:700;font-size:0.76rem;letter-spacing:0.08em;color:var(--mint);text-transform:uppercase;display:inline-block;margin-bottom:0.9rem;}
+  .body-copy{font-weight:500;font-size:1.04rem;line-height:1.65;color:var(--ash);max-width:62ch;}
+  .body-copy strong{color:var(--white);}
+  section{padding:4.6rem 0;position:relative;}
+  @media(max-width:760px){section{padding:3rem 0;}}
+
+  /* --- fundo ambiente (glow fixo, bem sutil) --- */
+  .ambient{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+  .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:0.28;will-change:transform;}
+  .blob1{width:520px;height:520px;background:var(--iris-glow);top:-120px;left:-140px;animation:floatA 22s ease-in-out infinite;}
+  .blob2{width:460px;height:460px;background:var(--cyan);top:38vh;right:-160px;animation:floatB 26s ease-in-out infinite;opacity:0.14;}
+  .blob3{width:400px;height:400px;background:var(--mint);bottom:-120px;left:20vw;animation:floatC 24s ease-in-out infinite;opacity:0.1;}
+  @keyframes floatA{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,40px)}}
+  @keyframes floatB{0%,100%{transform:translate(0,0)}50%{transform:translate(-50px,60px)}}
+  @keyframes floatC{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-50px)}}
+  main{position:relative;z-index:1;}
+
+  /* --- barra de progresso de leitura --- */
+  #progress{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--cyan),var(--mint));z-index:100;transition:width 0.1s linear;}
+
+  /* --- nav --- */
+  nav{position:sticky;top:0;z-index:50;background:rgba(22,22,92,0.78);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,0.06);}
+  nav .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;}
+  nav a.back{font-size:0.86rem;font-weight:600;color:var(--cyan-soft);text-decoration:none;display:flex;align-items:center;gap:0.4rem;}
+  nav .crm{font-size:0.76rem;color:var(--fog);}
+  @media(max-width:600px){nav .crm{display:none;}}
+
+  /* --- hero --- */
+  .hero{padding-top:4.2rem;padding-bottom:1rem;text-align:center;}
+  .hero h1{font-size:clamp(2rem,6vw,3.6rem);margin:0 auto 1.2rem;max-width:18ch;}
+  .hero .body-copy{margin:0 auto 1.8rem;text-align:center;}
+  .hero-frame{position:relative;max-width:460px;margin:2.2rem auto 0;border-radius:28px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,0.5);}
+  .hero-frame img{width:100%;}
+  .hero-frame::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(22,22,92,0.55));}
+
+  /* reveal palavra a palavra */
+  .word-reveal{display:inline-block;overflow:hidden;}
+  .word-reveal .w{display:inline-block;opacity:0;transform:translateY(0.5em);transition:opacity 0.55s cubic-bezier(.2,.8,.2,1), transform 0.55s cubic-bezier(.2,.8,.2,1);}
+  .word-reveal.in .w{opacity:1;transform:translateY(0);}
+
+  /* reveal padrão (fade + sobe) */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity 0.7s ease, transform 0.7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* --- cards --- */
+  .card{background:var(--iris-shadow);border:1px solid var(--iris-border);border-radius:24px;padding:2.1rem;}
+  .section-head{margin-bottom:1.8rem;max-width:58ch;}
+  .section-head h2{font-size:clamp(1.6rem,3.6vw,2.4rem);}
+
+  /* --- bloco imagem+texto alternado, com parallax --- */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;align-items:center;}
+  .split.inv{direction:rtl;}
+  .split.inv > *{direction:ltr;}
+  @media(max-width:820px){.split{grid-template-columns:1fr;}.split.inv{direction:ltr;}}
+  .split-img{border-radius:24px;overflow:hidden;box-shadow:0 24px 54px rgba(0,0,0,0.45);position:relative;}
+  .split-img img{width:100%;display:block;}
+  .parallax{will-change:transform;}
+
+  .stat-mini{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(0,255,170,0.08);border:1px solid rgba(0,255,170,0.3);color:var(--mint);font-size:0.8rem;font-weight:700;border-radius:999px;padding:0.4rem 0.9rem;margin-bottom:1rem;}
+
+  /* --- grid orgao por orgao --- */
+  .organ-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;}
+  @media(max-width:900px){.organ-grid{grid-template-columns:1fr;}}
+  .organ-card{background:var(--iris-shadow);border:1px solid var(--iris-border);border-radius:22px;overflow:hidden;transition:transform 0.3s ease;}
+  .organ-card:hover{transform:translateY(-6px);}
+  .organ-card .organ-img{aspect-ratio:3/4;overflow:hidden;}
+  .organ-card .organ-img img{width:100%;height:100%;object-fit:cover;}
+  .organ-card .organ-body{padding:1.3rem 1.4rem 1.6rem;}
+  .organ-card h3{font-size:1.08rem;margin-bottom:0.5rem;color:var(--cyan-soft);}
+  .organ-card p{font-size:0.9rem;color:var(--ash);line-height:1.58;}
+
+  /* --- nota de escopo --- */
+  .nota-escopo{background:rgba(255,255,255,0.04);border:1px dashed rgba(255,255,255,0.22);border-radius:18px;padding:1.3rem 1.5rem;font-size:0.9rem;color:var(--ash);}
+  .nota-escopo strong{color:var(--white);}
+
+  /* --- cta --- */
+  .cta-box{background:linear-gradient(135deg,var(--iris-pulse),var(--iris-glow));border-radius:28px;padding:3rem 2rem;text-align:center;}
+  .cta-box h2{font-size:clamp(1.5rem,3.4vw,2.1rem);margin-bottom:0.8rem;}
+  .cta-box p{color:#e3e2fb;margin-bottom:1.5rem;}
+  .pill{display:inline-flex;align-items:center;background:var(--white);color:var(--iris);font-weight:700;font-size:1rem;border-radius:9999px;padding:0.95rem 1.8rem;text-decoration:none;border:none;box-shadow:0 10px 30px rgba(0,0,0,0.3);}
+
+  /* --- referencias --- */
+  .ref{font-size:0.82rem;color:var(--fog);word-break:break-word;line-height:1.7;}
+  .ref a{color:var(--cyan-soft);text-decoration:none;}
+  footer{padding:2rem 0 3rem;text-align:center;color:var(--fog);font-size:0.78rem;}
+
+  @media (prefers-reduced-motion: reduce){
+    .blob{animation:none !important;}
+    .reveal, .word-reveal .w{transition:none !important;opacity:1 !important;transform:none !important;}
+  }
+
+  .split-img.vert{max-width:430px;margin:0 auto;}
+  .hero-frame.vert{max-width:380px;}
+  .rotulos{list-style:none;padding:0;margin:1.1rem 0 0;display:grid;gap:0.55rem;}
+  .rotulos li{display:flex;gap:0.7rem;align-items:flex-start;font-size:0.92rem;color:var(--ash);line-height:1.45;}
+  .rotulos b{color:var(--white);font-weight:700;}
+  .rotulos .bolinha{flex:0 0 auto;width:0.62rem;height:0.62rem;border-radius:50%;margin-top:0.42rem;box-shadow:0 0 0 3px rgba(255,255,255,0.06);}
+
+  .split-img.vert{max-width:430px;margin:0 auto;}
+  .hero-frame.vert{max-width:380px;}
+  .rotulos{list-style:none;padding:0;margin:1.1rem 0 0;display:grid;gap:0.55rem;}
+  .rotulos li{display:flex;gap:0.7rem;align-items:flex-start;font-size:0.92rem;color:var(--ash);line-height:1.45;}
+  .rotulos b{color:var(--white);font-weight:700;}
+  .rotulos .bolinha{flex:0 0 auto;width:0.62rem;height:0.62rem;border-radius:50%;margin-top:0.42rem;box-shadow:0 0 0 3px rgba(255,255,255,0.06);}
+</style>
+</head>
+<body>
+
+<div class="ambient">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+</div>
+<div id="progress"></div>
+
+<nav>
+  <div class="wrap">
+    <a class="back" href="index.html">&larr; voltar para o site</a>
+    <span class="crm">Dr. Gabriel Baptista · CRM-RJ 52-131692-3</span>
+  </div>
+</nav>
+
+<main>
+
+<section class="hero wrap">
+  <span class="eyebrow">A dose, explicada</span>
+  <h1><span class="word-reveal" id="heroTitle"></span></h1>
+  <p class="body-copy">É uma das perguntas mais comuns no consultório: <strong>se eu subir a dose mais rápido, eu emagreço mais rápido?</strong> A resposta curta é não. Subir depressa não antecipa o resultado — antecipa o enjoo, o vômito e a diarreia. Aqui você entende por que o aumento da dose é lento de propósito, o que muda quando se atropela essa etapa e por que a dose certa não é a maior.</p>
+  <div class="hero-frame vert reveal">
+    <img src="img/dose/hero-dose.jpg" alt="Caneta injetora de aplicação subcutânea apoiada no primeiro degrau de uma escada iluminada, representando o início do tratamento na dose mais baixa">
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="section-head reveal">
+    <span class="eyebrow">Primeiro, o básico</span>
+    <h2>A dose sobe em degraus, de quatro em quatro semanas</h2>
+  </div>
+  <div class="hero-frame vert reveal">
+    <img class="parallax" data-speed="0.04" src="img/dose/degraus-dose.jpg" alt="Cinco degraus de vidro subindo em diagonal, cada um com uma gota dourada maior que a anterior, representando o aumento gradual da dose a cada quatro semanas">
+  </div>
+  <div class="card reveal">
+    <p class="body-copy" style="margin-bottom:1rem;">Essa classe de medicamento não começa na dose que faz efeito. Começa baixa — uma dose que, sozinha, quase não emagrece — e sobe em degraus, com <strong>pelo menos quatro semanas em cada degrau</strong>. No caso da tirzepatida, o esquema aprovado parte de 2,5 mg por semana e sobe de 2,5 em 2,5 mg a cada quatro semanas [3].</p>
+    <p class="body-copy">Esse intervalo não foi escolhido por acaso nem para alongar o tratamento: ele existe <strong>para melhorar a tolerância</strong> [3]. O estômago e o intestino precisam desse tempo para se acostumar com o efeito da medicação sobre a velocidade do esvaziamento gástrico. Quem respeita o degrau costuma atravessar esse período com sintomas leves. Quem pula, não.</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="section-head reveal">
+    <span class="eyebrow">O que acontece quando se acelera</span>
+    <h2>Mais dose, mais efeito colateral — sem mais resultado</h2>
+  </div>
+  <div class="hero-frame vert reveal">
+    <img class="parallax" data-speed="0.04" src="img/dose/estomago-dose.jpg" alt="Corte anatômico de um estômago humano com alimento em seu interior e a passagem para o intestino estreitada, representando o esvaziamento gástrico mais lento">
+  </div>
+  <div class="card reveal">
+    <p class="body-copy" style="margin-bottom:1rem;">Os efeitos colaterais mais comuns dessa classe são <strong>náusea, vômito e diarreia</strong>, e eles se concentram justamente na fase em que a dose está subindo. Na maioria das pessoas são leves a moderados e passam com o tempo — desde que o tempo seja dado.</p>
+    <p class="body-copy" style="margin-bottom:1rem;">O erro comum é imaginar que a perda de peso acompanha a pressa. Não acompanha: o que se ganha ao atropelar o escalonamento é sintoma. E sintoma tem consequência prática — é o motivo mais frequente de alguém abandonar o tratamento no meio do caminho, e aí a conta fica pior do que se a dose tivesse subido devagar.</p>
+    <p class="body-copy">Há ainda um efeito que raramente se comenta: vômito e diarreia <strong>desidratam</strong>. Em quem já teve pedra nos rins, em quem tem infecção urinária de repetição ou função renal limítrofe, essa desidratação não é desconforto — é risco.</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="section-head reveal">
+    <span class="eyebrow">O que os estudos mostram</span>
+    <h2>Os números por trás dessa conversa</h2>
+  </div>
+  <div class="card reveal">
+    <p class="body-copy" style="margin-bottom:1rem;">O <strong>SURMOUNT-1</strong>, publicado no <em>New England Journal of Medicine</em> em 2022, acompanhou 2.539 adultos com obesidade ou sobrepeso por 72 semanas, em três doses de tirzepatida comparadas a placebo [1]. É de lá que vêm os números que dão contorno a essa conversa.</p>
+    <p class="body-copy" style="margin-bottom:1rem;"><strong>Náusea</strong> foi relatada por <strong>24,6%</strong> das pessoas na dose de 5 mg, <strong>33,3%</strong> na de 10 mg e <strong>31,0%</strong> na de 15 mg — contra <strong>9,5%</strong> entre quem recebeu placebo [1]. Vômito e diarreia seguiram o mesmo caminho: mais frequentes do que no placebo, e mais presentes nas doses maiores.</p>
+    <p class="body-copy" style="margin-bottom:1rem;">Duas observações dos próprios autores mudam a leitura desses números. A primeira: a maioria desses eventos foi <strong>leve a moderada</strong>. A segunda, e mais importante aqui: eles aconteceram <strong>principalmente durante o escalonamento da dose</strong> [1] — exatamente a fase que se atropela quando se tem pressa.</p>
+    <p class="body-copy" style="margin-bottom:1rem;">E efeito colateral cobra um preço: no mesmo estudo, <strong>4,3% a 7,1%</strong> das pessoas interromperam o tratamento por eventos adversos, contra 2,6% no placebo [1]. Quem para no meio não emagrece mais rápido — para de emagrecer.</p>
+    <p class="body-copy">Existe ainda uma pergunta que a ciência começou a testar de frente: e se a dose subisse <em>mais devagar</em> do que manda a bula? Um ensaio clínico piloto com 104 adultos comparou o esquema padrão da semaglutida com uma titulação mais lenta e flexível, e encontrou <strong>melhor adesão e menos efeitos adversos, sem perda de eficácia</strong> [2]. É um estudo pequeno e preliminar, que precisa ser confirmado — mas aponta na mesma direção do bom senso: no escalonamento, devagar costuma ser melhor.</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="section-head reveal">
+    <span class="eyebrow">O ponto que importa</span>
+    <h2>A dose certa é a menor que funciona para você</h2>
+  </div>
+  <div class="card reveal">
+    <p class="body-copy" style="margin-bottom:1rem;">Existe uma dose máxima na bula, mas <strong>dose máxima não é sinônimo de dose ideal</strong>. O alvo do tratamento é outro: a menor dose que entrega o resultado que você precisa com o mínimo de efeito colateral — e esse ponto é diferente em cada pessoa.</p>
+    <p class="body-copy">Tem gente que responde bem e estaciona num degrau intermediário. Tem gente que precisa subir mais. Quem define isso é o acompanhamento: peso, exames, como o seu corpo está reagindo e como está a sua vida. Não é a ansiedade da balança, e não é o relato de outra pessoa.</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="section-head reveal">
+    <span class="eyebrow">Sinais de alerta</span>
+    <h2>Quando procurar o médico antes do retorno</h2>
+  </div>
+  <div class="card reveal">
+    <p class="body-copy" style="margin-bottom:1rem;">Enjoo leve nos primeiros dias depois de um aumento é esperado. Já estes não são: <strong>vômito que não para e impede beber água</strong>, sinais de desidratação (urina muito escura, boca seca, tontura ao levantar), <strong>dor abdominal forte e persistente, principalmente a que irradia para as costas</strong>, e queda importante da quantidade de urina.</p>
+    <p class="body-copy">Nesses casos não é hora de ajustar a dose por conta própria, nem de esperar a próxima consulta: é hora de entrar em contato.</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="nota-escopo reveal">
+    <strong>Esse material explica só a dose e o escalonamento.</strong> O mecanismo da caneta no corpo, a perda de massa magra, o benefício cardiovascular e o reganho de peso têm cada um seu próprio material — na consulta a gente junta todas essas peças para o seu caso específico.
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="cta-box reveal">
+    <h2>Está em dúvida sobre a sua dose?</h2>
+    <p>A consulta é online e a avaliação é individual, com investigação e plano feitos para você.</p>
+    <a class="pill" href="index.html">Agendar consulta</a>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 style="font-size:1.1rem;margin-bottom:0.8rem;" class="reveal">Referências</h2>
+  <ol class="ref reveal">
+    <li>Jastreboff AM, Aronne LJ, Ahmad NN, et al. Tirzepatide Once Weekly for the Treatment of Obesity (SURMOUNT-1). N Engl J Med. 2022;387(3):205-216 — <a href="https://doi.org/10.1056/NEJMoa2206038">DOI 10.1056/NEJMoa2206038</a>. Dados de náusea por dose, perfil dos eventos adversos e descontinuação.</li>
+    <li>Ensaio clínico randomizado piloto comparando a titulação da bula com uma titulação mais lenta e flexível da semaglutida em adultos com diabetes tipo 2 — <a href="https://pubmed.ncbi.nlm.nih.gov/40673973/">PubMed 40673973</a>. Estudo pequeno, de caráter preliminar.</li>
+    <li>Eli Lilly — Escalonamento de dose da tirzepatida: início com 2,5 mg por semana e aumentos de 2,5 mg a cada 4 semanas, intervalo escolhido para melhorar o perfil de tolerabilidade — <a href="https://medical.lilly.com/br/products/respostas/escalonamento-de-dose-270551">informação médica do fabricante</a>. Consulte sempre a bula vigente aprovada pela Anvisa.</li>
+    
+  </ol>
+  <p class="nota" style="font-size:0.78rem;color:var(--fog);margin-top:0.8rem;">Este material é educativo e não substitui a consulta médica. Ele não indica, prescreve nem ajusta medicação, nem promove marca ou produto específico: cada caso precisa de avaliação individual.</p>
+</section>
+
+</main>
+
+<footer>Dr. Gabriel Baptista · CRM-RJ 52-131692-3</footer>
+
+<script>
+  // titulo do hero, palavra por palavra
+  (function(){
+    var titulo = "Subir a dose mais rápido não emagrece mais rápido";
+    var host = document.getElementById('heroTitle');
+    titulo.split(' ').forEach(function(palavra, i){
+      var span = document.createElement('span');
+      span.className = 'w';
+      span.style.transitionDelay = (i*0.05) + 's';
+      span.textContent = palavra + ' ';
+      host.appendChild(span);
+    });
+  })();
+
+  // reveal ao rolar
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.15});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+    var ioWord = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); ioWord.unobserve(e.target); }
+      });
+    }, {threshold:0.4});
+    document.querySelectorAll('.word-reveal').forEach(function(el){ ioWord.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal, .word-reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // parallax leve nas imagens dos blocos split
+  (function(){
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var mul = reduced ? 0 : 1;
+    var els = Array.prototype.slice.call(document.querySelectorAll('.parallax'));
+    function update(){
+      for (var i=0;i<els.length;i++){
+        var el = els[i];
+        var speed = parseFloat(el.getAttribute('data-speed')) || 0.05;
+        var rect = el.getBoundingClientRect();
+        var centerOffset = (rect.top + rect.height/2) - window.innerHeight/2;
+        var shift = Math.max(-40, Math.min(40, -centerOffset*speed*mul));
+        el.style.transform = 'translateY(' + shift.toFixed(1) + 'px) scale(1.08)';
+      }
+      requestAnimationFrame(update);
+    }
+    update();
+  })();
+
+  // barra de progresso de leitura
+  (function(){
+    var bar = document.getElementById('progress');
+    function update(){
+      var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      var pct = Math.min(100, (window.scrollY / max) * 100);
+      bar.style.width = pct + '%';
+    }
+    window.addEventListener('scroll', update, {passive:true});
+    window.addEventListener('resize', update);
+    update();
+  })();
+</script>
+
+</body>
+</html>
