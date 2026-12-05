@@ -663,6 +663,9 @@ function assinaturaDosTakes() {
 }
 
 function prepararPacoteEmFundo(atraso) {
+  // take novo mata o cache, entao a medida que estava no rotulo ficou mentirosa.
+  const btR = $('btMandar');
+  if (btR && btR.textContent.trim() !== ROTULO_MANDAR) btR.textContent = ROTULO_MANDAR;
   clearTimeout(E.pacoteTarefa);
   E.pacoteTarefa = setTimeout(async () => {
     const assinatura = assinaturaDosTakes();
@@ -703,6 +706,7 @@ $('btMandar').onclick = () => {
   // CAMINHO RAPIDO: pacote ja pronto -> share IMEDIATO, com o toque dele ainda vivo.
   // NADA de await antes desta linha, senao o bug volta.
   if (pronto) {
+    bt.textContent = ROTULO_MANDAR;   // sincrono: NAO gasta a ativacao do toque
     const arq = new File([pronto.blob], pronto.nome, { type: 'application/zip' });
     if (navigator.canShare && navigator.canShare({ files: [arq] })) {
       let prom;
@@ -749,7 +753,8 @@ async function mandarPeloCaminhoLento() {
       pedindoSegundo = true;
       bt.textContent = 'Toque pra mandar (' + p.quantas + ' falas, ' +
                        (p.blob.size / 1024 / 1024).toFixed(2).replace('.', ',') + ' MB)';
-      aviso('Pacote pronto. Toque mais uma vez pra abrir a folha de compartilhar.');
+      aviso(recado(p) + ' Toque no botao DE NOVO pra abrir a folha de compartilhar.',
+            p.faltam.length > 0);
       return;
     }
     cairNoDownload(p, '');
