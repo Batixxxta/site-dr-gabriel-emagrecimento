@@ -29,7 +29,9 @@ const E = {
   gravando: false,
   ctx: null,
   vivo: [],            // [{t, st, en}] do take enquanto ele fala
-  vazamento: 0
+  vazamento: 0,
+  pacoteCache: null,   // {assinatura, p} do zip montado em FUNDO, pro toque nao esperar
+  pacoteTarefa: null   // timer do debounce de prepararPacoteEmFundo()
 };
 
 // ---------------------------------------------------------------- utilidades
@@ -546,6 +548,10 @@ function seguir(forcada) {
   guardar();
   // o cofre tambem precisa saber: e de la que sai o takes.json do pacote
   Cofre.marcarForcada(PROJETO, f.id, !!forcada).catch(() => {});
+  // 🔑 achado da Videos (recado 98): a assinatura carrega o 'f' da forcada, entao seguir
+  //    SEM a nota invalidava o zip pronto. Sem este gatilho, o toque seguinte caia no
+  //    caminho lento e pedia um segundo toque sem necessidade.
+  prepararPacoteEmFundo();
   pararTudo();
   if (E.i < E.falas.length - 1) { E.i++; mostrarFala(); }
   else { pintarTrilha(); $('fim').classList.add('on'); listarFim(); }
@@ -643,6 +649,10 @@ function recado(p) {
 //    culpava o EMPACOTAMENTO por uma falha do COMPARTILHAMENTO, mandando quem depura
 //    pro lado errado. Conserto: o pacote fica PRONTO em segundo plano enquanto ele
 //    grava, e o onclick chama o share na hora, sem nenhum await antes.
+// 🔑 lido do HTML (ideia da Videos, recado 98): rotulo chumbado aqui desencontra do
+//    index.html na primeira vez que o botao mudar de nome.
+const ROTULO_MANDAR = ($('btMandar') && $('btMandar').textContent.trim()) || 'Mandar as gravações pra Mari';
+
 function assinaturaDosTakes() {
   const partes = [];
   E.falas.forEach((f) => {
@@ -709,7 +719,7 @@ $('btMandar').onclick = () => {
             if (e && (e.name === 'AbortError' || /abort|cancel/i.test(e.message || ''))) aviso('');
             else cairNoDownload(pronto, e && e.message);
           })
-          .finally(() => { bt.disabled = false; bt.textContent = 'Mandar as gravações pra Mari'; });
+          .finally(() => { bt.disabled = false; bt.textContent = ROTULO_MANDAR; });
       return;
     }
     cairNoDownload(pronto, '');
@@ -749,7 +759,7 @@ async function mandarPeloCaminhoLento() {
     aviso('Nao consegui MONTAR o pacote: ' + e.message, true);
   } finally {
     bt.disabled = false;
-    if (!pedindoSegundo) bt.textContent = 'Mandar as gravações pra Mari';
+    if (!pedindoSegundo) bt.textContent = ROTULO_MANDAR;
   }
 }
 
@@ -773,7 +783,7 @@ $('btBaixar').onclick = async () => {
     aviso(recado(p) + ' Baixei o arquivo no celular: mande ele pra mim no Telegram.',
           p.faltam.length > 0);
   } catch (e) {
-    aviso('Nao consegui preparar o pacote: ' + e.message, true);
+    aviso('Nao consegui MONTAR o pacote: ' + e.message, true);
   } finally { bt.disabled = false; }
 };
 
