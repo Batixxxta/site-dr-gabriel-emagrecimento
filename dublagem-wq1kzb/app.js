@@ -109,6 +109,9 @@ async function iniciar() {
     E.semCofre = true;
   }
 
+  // 2 s porque na carga o celular ainda esta decodificando o audio de referencia
+  prepararPacoteEmFundo(2000);
+
   restaurar();
   mostrarFala();
   ajustarEntrega();
@@ -491,6 +494,9 @@ async function avaliar(blob, deArquivo) {
                 '). Nao feche a pagina antes de me mandar os takes.';
   }
 
+  // pacote novo pronto em segundo plano, pro botao de mandar nao ter que zipar no toque
+  prepararPacoteEmFundo();
+
   // a curva dele, no desenho, agora e a medida de verdade
   E.vivo = curva.quadros.map((q) => ({ t: q.t, st: q.st, voz: q.voz, en: q.en }));
   desenhar();
@@ -630,30 +636,118 @@ function recado(p) {
   return txt;
 }
 
+// 🔑 05/12/2026 — CONSERTO (ele pediu: "tem que consertar o outro botao pra ir
+//    automaticamente"). O Android so autoriza navigator.share() enquanto o toque
+//    dele ainda esta VIVO. Zipar os audios dentro do onclick gastava essa janela e o
+//    share voltava NotAllowedError ("Permission denied") — e a mensagem antiga ainda
+//    culpava o EMPACOTAMENTO por uma falha do COMPARTILHAMENTO, mandando quem depura
+//    pro lado errado. Conserto: o pacote fica PRONTO em segundo plano enquanto ele
+//    grava, e o onclick chama o share na hora, sem nenhum await antes.
+function assinaturaDosTakes() {
+  const partes = [];
+  E.falas.forEach((f) => {
+    const t = E.takes[f.id];
+    if (t && t.blob) partes.push(f.id + ':' + t.blob.size + (E.forcadas[f.id] ? 'f' : ''));
+  });
+  return partes.join('|');
+}
+
+function prepararPacoteEmFundo(atraso) {
+  clearTimeout(E.pacoteTarefa);
+  E.pacoteTarefa = setTimeout(async () => {
+    const assinatura = assinaturaDosTakes();
+    if (!assinatura) { E.pacoteCache = null; return; }
+    if (E.pacoteCache && E.pacoteCache.assinatura === assinatura) return;
+    try {
+      const p = await empacotar();
+      // a assinatura pode ter mudado enquanto eu zipava: so guardo se ainda bate
+      if (!p.vazio && assinaturaDosTakes() === assinatura) {
+        E.pacoteCache = { assinatura: assinatura, p: p };
+      }
+    } catch (e) {
+      E.pacoteCache = null;   // sem pacote pronto o botao cai no caminho lento, nao quebra
+    }
+  }, atraso || 400);
+}
+
+function pacoteEmCache() {
+  const c = E.pacoteCache;
+  if (!c) return null;
+  return c.assinatura === assinaturaDosTakes() ? c.p : null;
+}
+
+// 🔑 rede de seguranca: se a folha de compartilhar for recusada, EU BAIXO e explico,
+//    em vez de deixar ele parado num erro. Ele nunca mais trava neste botao.
+function cairNoDownload(p, motivo) {
+  baixar(p.blob, p.nome);
+  aviso(recado(p) + ' O celular nao deixou abrir a folha de compartilhar' +
+        (motivo ? ' (' + motivo + ')' : '') +
+        ', entao eu baixei o arquivo: mande ele pra mim no Telegram.',
+        p.faltam.length > 0);
+}
 // manda pelo proprio celular, na folha de compartilhar (Telegram, WhatsApp, Drive…)
-$('btMandar').onclick = async () => {
+$('btMandar').onclick = () => {
+  const bt = $('btMandar');
+  const pronto = pacoteEmCache();
+
+  // CAMINHO RAPIDO: pacote ja pronto -> share IMEDIATO, com o toque dele ainda vivo.
+  // NADA de await antes desta linha, senao o bug volta.
+  if (pronto) {
+    const arq = new File([pronto.blob], pronto.nome, { type: 'application/zip' });
+    if (navigator.canShare && navigator.canShare({ files: [arq] })) {
+      let prom;
+      try {
+        prom = navigator.share({ files: [arq], title: 'Dublagem', text: 'Takes da dublagem' });
+      } catch (e) {
+        cairNoDownload(pronto, e && e.message);
+        return;
+      }
+      bt.disabled = true;
+      prom.then(() => { aviso(recado(pronto) + ' Mandado! 💛', pronto.faltam.length > 0); })
+          .catch((e) => {
+            // ele cancelar a folha de compartilhar nao e erro
+            if (e && (e.name === 'AbortError' || /abort|cancel/i.test(e.message || ''))) aviso('');
+            else cairNoDownload(pronto, e && e.message);
+          })
+          .finally(() => { bt.disabled = false; });
+      return;
+    }
+    cairNoDownload(pronto, '');
+    return;
+  }
+
+  // CAMINHO LENTO: ele tocou antes de o pacote ficar pronto. Aqui o share pode ser
+  // recusado, e por isso ele cai no download em vez de virar erro na tela.
+  mandarPeloCaminhoLento();
+};
+
+async function mandarPeloCaminhoLento() {
   const bt = $('btMandar');
   bt.disabled = true; bt.textContent = 'Preparando…';
   try {
     const p = await empacotar();
     if (p.vazio) { aviso('Nao tem nenhuma gravacao pra mandar ainda.', true); return; }
+    E.pacoteCache = { assinatura: assinaturaDosTakes(), p: p };
     const arq = new File([p.blob], p.nome, { type: 'application/zip' });
     if (navigator.canShare && navigator.canShare({ files: [arq] })) {
-      await navigator.share({ files: [arq], title: 'Dublagem', text: 'Takes da dublagem' });
-      aviso(recado(p) + ' Mandado! 💛', p.faltam.length > 0);
+      try {
+        await navigator.share({ files: [arq], title: 'Dublagem', text: 'Takes da dublagem' });
+        aviso(recado(p) + ' Mandado! 💛', p.faltam.length > 0);
+      } catch (e) {
+        if (e && (e.name === 'AbortError' || /abort|cancel/i.test(e.message || ''))) aviso('');
+        else cairNoDownload(p, e && e.message);
+      }
     } else {
-      baixar(p.blob, p.nome);
-      aviso(recado(p) + ' O celular nao abriu a folha de compartilhar, ' +
-            'entao eu baixei o arquivo: mande ele pra mim no Telegram.', p.faltam.length > 0);
+      cairNoDownload(p, '');
     }
   } catch (e) {
-    // ele cancelar a folha de compartilhar nao e erro
-    if (e && (e.name === 'AbortError' || /abort|cancel/i.test(e.message || ''))) aviso('');
-    else aviso('Nao consegui preparar o pacote: ' + e.message, true);
+    // 🔑 so chega aqui quem falhou MONTANDO. A mensagem antiga dizia isto tambem
+    //    quando o erro era do compartilhamento, e culpava a etapa errada.
+    aviso('Nao consegui MONTAR o pacote: ' + e.message, true);
   } finally {
     bt.disabled = false; bt.textContent = 'Mandar as gravações pra Mari';
   }
-};
+}
 
 function baixar(blob, nome) {
   const url = URL.createObjectURL(blob);
