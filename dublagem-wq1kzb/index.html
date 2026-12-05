@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0d0d0f" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Dublagem — doutor Gabriel</title>
+<style>
+  :root{
+    --laranja:#ff6a1a; --laranja-claro:#ff9a52; --fundo:#0d0d0f; --caixa:#17171b;
+    --caixa2:#1f1f25; --linha:#2d2d35; --texto:#f2f2f4; --fraco:#9a9aa6;
+    --bom:#36c26a; --meio:#e8b13a; --ruim:#e8503a;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--fundo);color:var(--texto);
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    font-size:17px;line-height:1.45;overscroll-behavior:none}
+  body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  .tela{max-width:620px;margin:0 auto;padding:14px 16px 40px;min-height:100vh}
+
+  header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  header h1{font-size:17px;margin:0;font-weight:700;letter-spacing:-.3px}
+  header .proj{color:var(--fraco);font-size:13px;font-weight:400}
+  .btn-mini{background:var(--caixa2);border:1px solid var(--linha);color:var(--fraco);
+    border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer}
+
+  .trilha{display:flex;gap:5px;margin-bottom:16px}
+  .trilha i{flex:1;height:6px;border-radius:3px;background:var(--linha);transition:background .25s}
+  .trilha i.ok{background:var(--bom)}
+  .trilha i.forcada{background:var(--meio)}
+  .trilha i.agora{background:var(--laranja)}
+
+  .cartao{background:var(--caixa);border:1px solid var(--linha);border-radius:18px;
+    padding:18px;margin-bottom:14px}
+  .rotulo{color:var(--fraco);font-size:12px;font-weight:700;letter-spacing:1.4px;
+    text-transform:uppercase;margin-bottom:10px}
+
+  #fala{font-size:27px;line-height:1.4;font-weight:600;letter-spacing:-.4px;min-height:120px}
+  #fala span{color:#6d6d78;transition:color .08s linear}
+  #fala span.dita{color:var(--texto)}
+  #fala span.agora{color:var(--laranja-claro)}
+
+  #telaCont{position:fixed;inset:0;background:rgba(10,10,12,.93);z-index:50;
+    display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px}
+  #telaCont.on{display:flex}
+  #contNum{font-size:130px;font-weight:800;color:var(--laranja);line-height:1}
+  #contAviso{color:var(--fraco);font-size:15px;text-align:center;padding:0 30px;max-width:420px}
+
+  canvas{width:100%;height:132px;display:block;background:var(--caixa2);
+    border-radius:12px;border:1px solid var(--linha)}
+  .legenda{display:flex;gap:16px;margin-top:9px;font-size:12px;color:var(--fraco)}
+  .legenda b{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+
+  .botoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  button{font-family:inherit}
+  .btn{border:none;border-radius:14px;padding:16px 10px;font-size:16px;font-weight:700;
+    cursor:pointer;background:var(--caixa2);color:var(--texto);border:1px solid var(--linha)}
+  .btn:disabled{opacity:.38;cursor:default}
+  .btn.grande{grid-column:1/-1;background:var(--laranja);color:#fff;border-color:var(--laranja);
+    padding:20px;font-size:19px}
+  .btn.grande.gravando{background:var(--ruim);border-color:var(--ruim)}
+  .btn.ok{background:var(--bom);border-color:var(--bom);color:#fff}
+  .btn.forcar{grid-column:1/-1;background:transparent;border:1px dashed var(--meio);
+    color:var(--meio);font-size:15px;padding:13px 10px}
+
+  .nota{display:flex;align-items:center;gap:18px}
+  .nota .num{font-size:62px;font-weight:800;line-height:1;letter-spacing:-3px;min-width:116px;text-align:center}
+  .nota .det{flex:1}
+  .barra{display:flex;align-items:center;gap:9px;margin-bottom:7px;font-size:13px;color:var(--fraco)}
+  .barra .nome{width:86px;flex:0 0 auto}
+  .barra .cano{flex:1;height:8px;background:var(--linha);border-radius:4px;overflow:hidden}
+  .barra .cheio{height:100%;border-radius:4px;background:var(--laranja)}
+  .barra .v{width:34px;text-align:right;color:var(--texto);font-weight:700}
+  #dica{margin-top:12px;color:var(--fraco);font-size:14px;line-height:1.4}
+
+  .aviso{background:#2a1a10;border:1px solid #5a3a1a;color:#ffc98a;border-radius:12px;
+    padding:12px 14px;font-size:14px;margin-bottom:14px;display:none}
+  .aviso.on{display:block}
+  .erro{background:#2a1212;border-color:#5a2020;color:#ffb3a3}
+
+  .opcoes{display:none;margin-bottom:14px}
+  .opcoes.on{display:block}
+  .opt{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:11px 0;border-bottom:1px solid var(--linha);font-size:15px}
+  .opt:last-child{border-bottom:none}
+  .opt small{display:block;color:var(--fraco);font-size:12.5px;font-weight:400;margin-top:2px}
+  input[type=range]{width:120px;accent-color:var(--laranja)}
+  .chave{position:relative;width:50px;height:29px;flex:0 0 auto}
+  .chave input{opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+  .chave span{position:absolute;inset:0;background:var(--linha);border-radius:999px;
+    transition:background .2s;pointer-events:none}
+  .chave span::after{content:'';position:absolute;top:3px;left:3px;width:23px;height:23px;
+    background:#fff;border-radius:50%;transition:transform .2s}
+  .chave input:checked + span{background:var(--laranja)}
+  .chave input:checked + span::after{transform:translateX(21px)}
+
+  #fim{display:none}
+  #fim.on{display:block}
+  .listafalas{font-size:14px;color:var(--fraco);margin-top:10px}
+  .listafalas div{padding:5px 0;border-bottom:1px solid var(--linha);display:flex;gap:10px}
+  .listafalas b{color:var(--bom);flex:0 0 42px}
+  .listafalas b.forcada{color:var(--meio)}
+</style>
+</head>
+<body>
+<div class="tela">
+
+  <header>
+    <div>
+      <h1>Dublagem</h1>
+      <div class="proj" id="nomeProj">carregando…</div>
+    </div>
+    <button class="btn-mini" id="btOpcoes">Ajustes</button>
+  </header>
+
+  <div class="trilha" id="trilha"></div>
+
+  <div class="opcoes cartao" id="opcoes">
+    <div class="opt">
+      <div>Ouvir o original enquanto grava
+        <small>O celular tira o próprio som do microfone. Sem fone.</small></div>
+      <label class="chave"><input type="checkbox" id="optOuvir" checked><span></span></label>
+    </div>
+    <div class="opt">
+      <div>Volume do original<small>Mais baixo vaza menos</small></div>
+      <input type="range" id="optVol" min="10" max="100" value="70">
+    </div>
+    <div class="opt">
+      <div>Estou usando fone
+        <small>Desliga o filtro de eco. Acaba o som de copo d'água, mas sem fone o
+          original vaza pro microfone.</small></div>
+      <label class="chave"><input type="checkbox" id="optFone"><span></span></label>
+    </div>
+    <div class="opt">
+      <div>Nota mínima pra aprovar<small><span id="vMin">80</span> de 100</small></div>
+      <input type="range" id="optMin" min="50" max="95" value="80">
+    </div>
+    <div class="opt">
+      <div>Contagem antes de gravar<small><span id="vCont">3</span> segundos</small></div>
+      <input type="range" id="optCont" min="0" max="5" value="3">
+    </div>
+  </div>
+
+  <div class="aviso" id="aviso"></div>
+
+  <div class="cartao">
+    <div class="rotulo">Fala <span id="numFala">1</span> de <span id="totFala">8</span> ·
+      <span id="durFala"></span></div>
+    <div id="fala">…</div>
+  </div>
+
+  <div class="cartao">
+    <div class="rotulo">A sua voz em cima da original</div>
+    <canvas id="tela" width="900" height="264"></canvas>
+    <div class="legenda">
+      <span><b style="background:#5a5a68"></b>original</span>
+      <span><b style="background:var(--laranja)"></b>você</span>
+    </div>
+  </div>
+
+  <div class="botoes">
+    <button class="btn" id="btOuvir">Ouvir o original</button>
+    <button class="btn" id="btTake" disabled>Ouvir meu take</button>
+    <button class="btn grande" id="btGravar">Gravar esta fala</button>
+    <label class="btn" id="rotArq" style="grid-column:1/-1;display:none;text-align:center">
+      Enviar um áudio que eu gravei no celular
+      <input type="file" id="arq" accept="audio/*" style="display:none">
+    </label>
+  </div>
+
+  <div class="cartao" id="cartaoNota" style="display:none">
+    <div class="rotulo">Nota</div>
+    <div class="nota">
+      <div class="num" id="notaNum">—</div>
+      <div class="det">
+        <div class="barra"><span class="nome">Tempo</span><span class="cano"><i class="cheio" id="bTempo" style="width:0"></i></span><span class="v" id="vTempo">0</span></div>
+        <div class="barra"><span class="nome">Compasso</span><span class="cano"><i class="cheio" id="bComp" style="width:0"></i></span><span class="v" id="vComp">0</span></div>
+        <div class="barra"><span class="nome">Entonação</span><span class="cano"><i class="cheio" id="bEnt" style="width:0"></i></span><span class="v" id="vEnt">0</span></div>
+      </div>
+    </div>
+    <div id="dica"></div>
+  </div>
+
+  <div class="botoes">
+    <button class="btn" id="btVoltar">◀ Fala anterior</button>
+    <button class="btn ok" id="btAprovar" disabled>Aprovar e seguir ▶</button>
+    <button class="btn forcar" id="btForcar" style="display:none">
+      Seguir assim mesmo, sem a nota ▶</button>
+  </div>
+
+  <div class="cartao" id="fim">
+    <div class="rotulo">Todas as falas aprovadas</div>
+    <div>Agora é só mandar pra Mari montar o vídeo com a sua voz.</div>
+    <div class="botoes" style="margin-top:14px;margin-bottom:0">
+      <button class="btn grande" id="btEnviar">Enviar as gravações</button>
+      <button class="btn" id="btMandar">Mandar as gravações pra Mari</button>
+      <button class="btn" id="btBaixar">Baixar num arquivo só</button>
+    </div>
+    <div class="listafalas" id="listaFim"></div>
+  </div>
+
+</div>
+
+<div id="telaCont"><div id="contNum">3</div><div id="contAviso"></div></div>
+
+<audio id="orig" preload="auto" playsinline></audio>
+
+<script src="config.js"></script>
+<script>if(!location.hash)location.hash="#fome-e-hormonio";</script>
+<script src="cofre.js"></script>
+<script src="zipador.js"></script>
+<script src="analise.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

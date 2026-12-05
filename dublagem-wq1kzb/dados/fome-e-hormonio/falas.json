@@ -1,0 +1,535 @@
+{
+  "projeto": "fome-e-hormonio",
+  "duracao": 53.367,
+  "falas": [
+    {
+      "id": 1,
+      "ini": 0.48,
+      "fim": 6.24,
+      "texto": "Se você sente fome e se culpa por isso, eu quero tirar parte desse peso sobre você.",
+      "palavras": [
+        {
+          "p": "Se",
+          "ini": 0.48,
+          "fim": 0.62
+        },
+        {
+          "p": "você",
+          "ini": 0.62,
+          "fim": 0.88
+        },
+        {
+          "p": "sente",
+          "ini": 0.88,
+          "fim": 1.26
+        },
+        {
+          "p": "fome",
+          "ini": 1.26,
+          "fim": 1.72
+        },
+        {
+          "p": "e",
+          "ini": 1.72,
+          "fim": 2.06
+        },
+        {
+          "p": "se",
+          "ini": 2.06,
+          "fim": 2.24
+        },
+        {
+          "p": "culpa",
+          "ini": 2.24,
+          "fim": 2.54
+        },
+        {
+          "p": "por",
+          "ini": 2.54,
+          "fim": 2.82
+        },
+        {
+          "p": "isso,",
+          "ini": 2.82,
+          "fim": 3.72
+        },
+        {
+          "p": "eu",
+          "ini": 3.72,
+          "fim": 3.84
+        },
+        {
+          "p": "quero",
+          "ini": 3.84,
+          "fim": 4.02
+        },
+        {
+          "p": "tirar",
+          "ini": 4.02,
+          "fim": 4.28
+        },
+        {
+          "p": "parte",
+          "ini": 4.28,
+          "fim": 4.76
+        },
+        {
+          "p": "desse",
+          "ini": 4.76,
+          "fim": 5
+        },
+        {
+          "p": "peso",
+          "ini": 5,
+          "fim": 5.42
+        },
+        {
+          "p": "sobre",
+          "ini": 5.42,
+          "fim": 5.72
+        },
+        {
+          "p": "você.",
+          "ini": 5.72,
+          "fim": 6.24
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "ini": 7.26,
+      "fim": 13.12,
+      "texto": "A fome não nasce só no estômago. Participam o intestino, pâncreas, tecido adiposo e o cérebro.",
+      "palavras": [
+        {
+          "p": "A",
+          "ini": 7.26,
+          "fim": 7.38
+        },
+        {
+          "p": "fome",
+          "ini": 7.38,
+          "fim": 7.62
+        },
+        {
+          "p": "não",
+          "ini": 7.62,
+          "fim": 7.8
+        },
+        {
+          "p": "nasce",
+          "ini": 7.8,
+          "fim": 8.08
+        },
+        {
+          "p": "só",
+          "ini": 8.08,
+          "fim": 8.26
+        },
+        {
+          "p": "no",
+          "ini": 8.26,
+          "fim": 8.34
+        },
+        {
+          "p": "estômago.",
+          "ini": 8.34,
+          "fim": 8.82
+        },
+        {
+          "p": "Participam",
+          "ini": 8.82,
+          "fim": 9.72
+        },
+        {
+          "p": "o",
+          "ini": 9.72,
+          "fim": 9.84
+        },
+        {
+          "p": "intestino,",
+          "ini": 9.84,
+          "fim": 10.6
+        },
+        {
+          "p": "pâncreas,",
+          "ini": 10.6,
+          "fim": 11.38
+        },
+        {
+          "p": "tecido",
+          "ini": 11.38,
+          "fim": 11.68
+        },
+        {
+          "p": "adiposo",
+          "ini": 11.68,
+          "fim": 12.24
+        },
+        {
+          "p": "e",
+          "ini": 12.24,
+          "fim": 12.58
+        },
+        {
+          "p": "o",
+          "ini": 12.58,
+          "fim": 12.68
+        },
+        {
+          "p": "cérebro.",
+          "ini": 12.68,
+          "fim": 13.12
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "ini": 13.88,
+      "fim": 20.86,
+      "texto": "A grelina abre o apetite. Leptina, GLP-1 e colecistoquinina avisam que já há energia.",
+      "palavras": [
+        {
+          "p": "A",
+          "ini": 13.88,
+          "fim": 14.04
+        },
+        {
+          "p": "grelina",
+          "ini": 14.04,
+          "fim": 14.44
+        },
+        {
+          "p": "abre",
+          "ini": 14.44,
+          "fim": 14.82
+        },
+        {
+          "p": "o",
+          "ini": 14.82,
+          "fim": 14.96
+        },
+        {
+          "p": "apetite.",
+          "ini": 14.96,
+          "fim": 15.8
+        },
+        {
+          "p": "Leptina,",
+          "ini": 15.8,
+          "fim": 17.06
+        },
+        {
+          "p": "GLP-1",
+          "ini": 17.06,
+          "fim": 17.74
+        },
+        {
+          "p": "e",
+          "ini": 17.74,
+          "fim": 18.06
+        },
+        {
+          "p": "colecistoquinina",
+          "ini": 18.06,
+          "fim": 19.14
+        },
+        {
+          "p": "avisam",
+          "ini": 19.14,
+          "fim": 19.84
+        },
+        {
+          "p": "que",
+          "ini": 19.84,
+          "fim": 20
+        },
+        {
+          "p": "já",
+          "ini": 20,
+          "fim": 20.2
+        },
+        {
+          "p": "há",
+          "ini": 20.2,
+          "fim": 20.38
+        },
+        {
+          "p": "energia.",
+          "ini": 20.38,
+          "fim": 20.86
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "ini": 21.84,
+      "fim": 28.7,
+      "texto": "Esses sinais chegam ao hipotálamo, onde receptores específicos definem o tamanho da sua fome.",
+      "palavras": [
+        {
+          "p": "Esses",
+          "ini": 21.84,
+          "fim": 22.08
+        },
+        {
+          "p": "sinais",
+          "ini": 22.08,
+          "fim": 22.54
+        },
+        {
+          "p": "chegam",
+          "ini": 22.54,
+          "fim": 23
+        },
+        {
+          "p": "ao",
+          "ini": 23,
+          "fim": 23.16
+        },
+        {
+          "p": "hipotálamo,",
+          "ini": 23.16,
+          "fim": 23.88
+        },
+        {
+          "p": "onde",
+          "ini": 23.88,
+          "fim": 24.46
+        },
+        {
+          "p": "receptores",
+          "ini": 24.46,
+          "fim": 25.26
+        },
+        {
+          "p": "específicos",
+          "ini": 25.26,
+          "fim": 26.24
+        },
+        {
+          "p": "definem",
+          "ini": 26.24,
+          "fim": 26.88
+        },
+        {
+          "p": "o",
+          "ini": 26.88,
+          "fim": 27
+        },
+        {
+          "p": "tamanho",
+          "ini": 27,
+          "fim": 27.36
+        },
+        {
+          "p": "da",
+          "ini": 27.36,
+          "fim": 27.64
+        },
+        {
+          "p": "sua",
+          "ini": 27.64,
+          "fim": 27.78
+        },
+        {
+          "p": "fome.",
+          "ini": 27.78,
+          "fim": 28.7
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "ini": 29.42,
+      "fim": 35.7,
+      "texto": "Sono curto, restrição exagerada e ultraprocessados podem tornar essa regulação mais difícil",
+      "palavras": [
+        {
+          "p": "Sono",
+          "ini": 29.42,
+          "fim": 29.58
+        },
+        {
+          "p": "curto,",
+          "ini": 29.58,
+          "fim": 30.48
+        },
+        {
+          "p": "restrição",
+          "ini": 30.48,
+          "fim": 30.98
+        },
+        {
+          "p": "exagerada",
+          "ini": 30.98,
+          "fim": 31.74
+        },
+        {
+          "p": "e",
+          "ini": 31.74,
+          "fim": 32.02
+        },
+        {
+          "p": "ultraprocessados",
+          "ini": 32.02,
+          "fim": 33.06
+        },
+        {
+          "p": "podem",
+          "ini": 33.06,
+          "fim": 33.58
+        },
+        {
+          "p": "tornar",
+          "ini": 33.58,
+          "fim": 33.94
+        },
+        {
+          "p": "essa",
+          "ini": 33.94,
+          "fim": 34.16
+        },
+        {
+          "p": "regulação",
+          "ini": 34.16,
+          "fim": 34.8
+        },
+        {
+          "p": "mais",
+          "ini": 34.8,
+          "fim": 35.3
+        },
+        {
+          "p": "difícil",
+          "ini": 35.3,
+          "fim": 35.7
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "ini": 36.46,
+      "fim": 37.96,
+      "texto": "E tem o lado psicológico",
+      "palavras": [
+        {
+          "p": "E",
+          "ini": 36.46,
+          "fim": 36.62
+        },
+        {
+          "p": "tem",
+          "ini": 36.62,
+          "fim": 36.8
+        },
+        {
+          "p": "o",
+          "ini": 36.8,
+          "fim": 36.9
+        },
+        {
+          "p": "lado",
+          "ini": 36.9,
+          "fim": 37.06
+        },
+        {
+          "p": "psicológico",
+          "ini": 37.06,
+          "fim": 37.96
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "ini": 38.84,
+      "fim": 43.82,
+      "texto": "Estresse, ansiedade e recompensa mexem nesse mesmo circuito",
+      "palavras": [
+        {
+          "p": "Estresse,",
+          "ini": 38.84,
+          "fim": 39.78
+        },
+        {
+          "p": "ansiedade",
+          "ini": 39.78,
+          "fim": 40.58
+        },
+        {
+          "p": "e",
+          "ini": 40.58,
+          "fim": 41.22
+        },
+        {
+          "p": "recompensa",
+          "ini": 41.22,
+          "fim": 42
+        },
+        {
+          "p": "mexem",
+          "ini": 42,
+          "fim": 42.48
+        },
+        {
+          "p": "nesse",
+          "ini": 42.48,
+          "fim": 42.72
+        },
+        {
+          "p": "mesmo",
+          "ini": 42.72,
+          "fim": 43.1
+        },
+        {
+          "p": "circuito",
+          "ini": 43.1,
+          "fim": 43.82
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "ini": 43.7,
+      "fim": 47.14,
+      "texto": "Não se julga a fome, se investiga",
+      "palavras": [
+        {
+          "p": "Não",
+          "ini": 43.7,
+          "fim": 44.66
+        },
+        {
+          "p": "se",
+          "ini": 44.66,
+          "fim": 44.84
+        },
+        {
+          "p": "julga",
+          "ini": 44.84,
+          "fim": 45.2
+        },
+        {
+          "p": "a",
+          "ini": 45.2,
+          "fim": 45.36
+        },
+        {
+          "p": "fome,",
+          "ini": 45.36,
+          "fim": 46.16
+        },
+        {
+          "p": "se",
+          "ini": 46.16,
+          "fim": 46.46
+        },
+        {
+          "p": "investiga",
+          "ini": 46.46,
+          "fim": 47.14
+        }
+      ]
+    }
+  ]
+}
