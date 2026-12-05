@@ -709,7 +709,7 @@ $('btMandar').onclick = () => {
             if (e && (e.name === 'AbortError' || /abort|cancel/i.test(e.message || ''))) aviso('');
             else cairNoDownload(pronto, e && e.message);
           })
-          .finally(() => { bt.disabled = false; });
+          .finally(() => { bt.disabled = false; bt.textContent = 'Mandar as gravações pra Mari'; });
       return;
     }
     cairNoDownload(pronto, '');
@@ -723,29 +723,33 @@ $('btMandar').onclick = () => {
 
 async function mandarPeloCaminhoLento() {
   const bt = $('btMandar');
-  bt.disabled = true; bt.textContent = 'Preparando…';
+  let pedindoSegundo = false;
+  bt.disabled = true; bt.textContent = 'Montando o pacote…';
   try {
     const p = await empacotar();
     if (p.vazio) { aviso('Nao tem nenhuma gravacao pra mandar ainda.', true); return; }
     E.pacoteCache = { assinatura: assinaturaDosTakes(), p: p };
     const arq = new File([p.blob], p.nome, { type: 'application/zip' });
     if (navigator.canShare && navigator.canShare({ files: [arq] })) {
-      try {
-        await navigator.share({ files: [arq], title: 'Dublagem', text: 'Takes da dublagem' });
-        aviso(recado(p) + ' Mandado! 💛', p.faltam.length > 0);
-      } catch (e) {
-        if (e && (e.name === 'AbortError' || /abort|cancel/i.test(e.message || ''))) aviso('');
-        else cairNoDownload(p, e && e.message);
-      }
-    } else {
-      cairNoDownload(p, '');
+      // 🔑 Aqui eu NAO chamo o share: o await de cima JA gastou a ativacao do toque e o
+      //    Android recusaria. Tentar e cair no download funcionava, mas entregava menos do
+      //    que ele pediu. Entao eu peco UM segundo toque, que chega com ativacao fresca e
+      //    vai pelo caminho rapido (medido: la o share e aceito). Um toque quando o pacote
+      //    esta pronto, dois so quando ele se adiantou — e nunca um share condenado.
+      pedindoSegundo = true;
+      bt.textContent = 'Toque pra mandar (' + p.quantas + ' falas, ' +
+                       (p.blob.size / 1024 / 1024).toFixed(2).replace('.', ',') + ' MB)';
+      aviso('Pacote pronto. Toque mais uma vez pra abrir a folha de compartilhar.');
+      return;
     }
+    cairNoDownload(p, '');
   } catch (e) {
     // 🔑 so chega aqui quem falhou MONTANDO. A mensagem antiga dizia isto tambem
     //    quando o erro era do compartilhamento, e culpava a etapa errada.
     aviso('Nao consegui MONTAR o pacote: ' + e.message, true);
   } finally {
-    bt.disabled = false; bt.textContent = 'Mandar as gravações pra Mari';
+    bt.disabled = false;
+    if (!pedindoSegundo) bt.textContent = 'Mandar as gravações pra Mari';
   }
 }
 
