@@ -651,7 +651,8 @@ function recado(p) {
 //    grava, e o onclick chama o share na hora, sem nenhum await antes.
 // 🔑 lido do HTML (ideia da Videos, recado 98): rotulo chumbado aqui desencontra do
 //    index.html na primeira vez que o botao mudar de nome.
-const ROTULO_MANDAR = ($('btMandar') && $('btMandar').textContent.trim()) || 'Mandar as gravações pra Mari';
+// Assumo o botao, como as outras 10 linhas que fazem $('bt...').onclick sem guarda.
+const ROTULO_MANDAR = $('btMandar').textContent.trim();
 
 function assinaturaDosTakes() {
   const partes = [];
@@ -665,7 +666,7 @@ function assinaturaDosTakes() {
 function prepararPacoteEmFundo(atraso) {
   // take novo mata o cache, entao a medida que estava no rotulo ficou mentirosa.
   const btR = $('btMandar');
-  if (btR && btR.textContent.trim() !== ROTULO_MANDAR) btR.textContent = ROTULO_MANDAR;
+  if (btR.textContent.trim() !== ROTULO_MANDAR) btR.textContent = ROTULO_MANDAR;
   clearTimeout(E.pacoteTarefa);
   E.pacoteTarefa = setTimeout(async () => {
     const assinatura = assinaturaDosTakes();
