@@ -65,6 +65,11 @@
   nav .crm{font-size:0.76rem;color:var(--fog);}
   @media(max-width:600px){nav .crm{display:none;}}
 
+  /* 12/12/2026: os atributos width/height das imagens estavam esticando a arte
+     (todas renderizavam com 1146 px de altura, fosse qual fosse a largura).
+     Com height:auto a proporcao da imagem manda, e o atributo so serve de
+     reserva de espaco contra pulo de layout. */
+  img{height:auto;}
   /* --- hero --- */
   .hero{padding-top:4.2rem;padding-bottom:1rem;text-align:center;}
   .hero h1{font-size:clamp(2rem,6vw,3.6rem);margin:0 auto 1.2rem;max-width:18ch;}
@@ -219,6 +224,9 @@
   <span class="eyebrow">Retatrutida, explicada</span>
   <h1><span class="word-reveal" id="heroTitle"></span></h1>
   <p class="body-copy">Ela aparece nas redes como "a próxima caneta", sempre com um número grande do lado. <strong>Arraste a dose</strong> e veja as duas coisas que andam juntas.</p>
+  <figure class="hero-frame vert" style="margin-left:auto;margin-right:auto;">
+    <img src="img/retatrutida/abertura-tres-receptores.webp" alt="Ilustração de uma molécula luminosa ligada a três receptores celulares diferentes, representando o agonista triplo" width="860" height="1146" fetchpriority="high" decoding="async" style="display:block;">
+  </figure>
 </section>
 
 <section class="wrap" style="padding-top:0;">
@@ -291,7 +299,7 @@
       <p class="sel" id="rSel">✅ Medido em seres humanos</p>
     </div>
     <figure>
-      <img id="rImg" src="img/retatrutida/cerebro.webp" alt="Ilustração do cérebro em corte, com o hipotálamo destacado e um caminho luminoso subindo do tronco cerebral" width="860" height="484" loading="lazy" decoding="async">
+      <img id="rImg" src="img/retatrutida/glp1-cerebro.webp" alt="Ilustração do eixo intestino-cérebro: uma alça intestinal embaixo e um caminho luminoso subindo até o cérebro em corte" width="860" height="1146" loading="lazy" decoding="async">
       <figcaption id="rCap">O sinal chega ao hipotálamo, a região que regula a fome.</figcaption>
     </figure>
   </div>
@@ -307,7 +315,7 @@
       <p class="body-copy" style="margin-top:.8rem;">🔑 O detalhe que costuma cair fora do post: <strong>o número depende da dose</strong>. O 25% é o resultado da dose mais alta estudada, não de "tomar retatrutida".</p>
     </div>
     <figure style="margin:0;">
-      <img src="img/retatrutida/injecao.webp" alt="Corte da pele mostrando uma agulha fina entrando na camada de gordura logo abaixo da pele" width="860" height="484" loading="lazy" decoding="async" style="width:100%;border-radius:16px;display:block;">
+      <img src="img/retatrutida/injecao.webp" alt="Corte da pele mostrando uma caneta injetora aplicando na camada de gordura logo abaixo da pele" width="860" height="1146" loading="lazy" decoding="async" style="width:100%;border-radius:16px;display:block;">
       <figcaption style="font-size:.8rem;color:var(--fog);margin-top:.5rem;line-height:1.45;">A aplicação é subcutânea: na camada de gordura logo abaixo da pele, uma vez por semana.</figcaption>
     </figure>
   </div>
@@ -344,6 +352,10 @@
   <p class="body-copy reveal">No artigo publicado, os efeitos adversos mais comuns foram <strong>gastrointestinais</strong> — o mesmo perfil já conhecido dessa família: náusea, vômito, diarreia e constipação, em geral mais fortes no começo e a cada aumento de dose.</p>
   <p class="body-copy reveal" style="margin-top:.8rem;">Volte ao controle do começo da página e repare no segundo número: <strong>a interrupção por efeito adverso cresceu junto com a dose</strong> — cerca de 4% na dose de 4 mg, 7% na de 9 mg e 11% na de 12 mg, contra cerca de 5% no placebo.</p>
   <p class="body-copy reveal" style="margin-top:.8rem;">🔑 As duas informações se leem juntas: <strong>a dose que entregou o maior emagrecimento foi também a que mais fez gente parar</strong>. É esse equilíbrio que uma consulta existe para avaliar — e que nenhum número isolado resolve.</p>
+  <figure class="reveal" style="margin:2rem auto 0;max-width:340px;">
+    <img src="img/retatrutida/efeitos-gi.webp" alt="Ilustração do estômago e do intestino com sinalização luminosa, representando os efeitos adversos gastrointestinais" width="860" height="1146" loading="lazy" decoding="async" style="width:100%;border-radius:16px;display:block;">
+    <figcaption style="font-size:.8rem;color:var(--fog);margin-top:.5rem;line-height:1.45;text-align:center;">Os efeitos adversos mais comuns aparecem no trato digestivo.</figcaption>
+  </figure>
 </section>
 
 <section class="wrap">
@@ -355,6 +367,10 @@
   <p class="body-copy reveal" style="margin-top:.8rem;">Essa pergunta não é pequena. Com os medicamentos dessa família que já têm anos de uso, a interrupção costuma ser seguida de reganho de parte do peso perdido. É uma informação que pesa na decisão de começar, e que merece estar na mesa desde o primeiro dia.</p>
   <p class="body-copy reveal" style="margin-top:.8rem;">Também não há aqui uma data de chegada. O pedido de registro foi sinalizado pela fabricante, mas <strong>as fontes divergem sobre o prazo</strong> — então esta página não dá data. Quando houver aprovação de verdade, ela vai ser notícia.</p>
   <p class="body-copy reveal" style="margin-top:.8rem;"><strong>E se você vir um número maior que 25%?</strong> Não é invenção: sai de <strong>análises diferentes do mesmo estudo</strong> — por exemplo, contando só quem conseguiu seguir o tratamento até o fim — e de material de divulgação. O 25,0% é o resultado principal publicado, o que conta todos os participantes sorteados, inclusive quem interrompeu. É o mais conservador, e é por isso que ele é o que está aqui.</p>
+  <figure class="reveal" style="margin:2rem auto 0;max-width:300px;">
+    <img src="img/retatrutida/oitenta-semanas.webp" alt="Ilustração abstrata de um caminho luminoso que avança e se dissolve, representando o fim do período estudado" width="860" height="1146" loading="lazy" decoding="async" style="width:100%;border-radius:16px;display:block;">
+    <figcaption style="font-size:.8rem;color:var(--fog);margin-top:.5rem;line-height:1.45;text-align:center;">O estudo acompanhou 80 semanas. O que vem depois ainda não foi publicado.</figcaption>
+  </figure>
 </section>
 
 <section class="wrap">
@@ -482,19 +498,19 @@
     var R = {
       glp1:{tit:'GLP-1 — o caminho mais bem medido',
         txt:'É o hormônio que o intestino libera quando a comida chega. Ele avisa o cérebro de que você comeu, segura a saída do alimento do estômago e melhora a resposta da insulina depois da refeição. É o mesmo caminho da semaglutida, e o mais estudado dos três.',
-        sel:'✅ Medido em seres humanos', img:'img/retatrutida/cerebro.webp',
-        alt:'Ilustração do cérebro em corte, com o hipotálamo destacado e um caminho luminoso subindo do tronco cerebral',
+        sel:'✅ Medido em seres humanos', img:'img/retatrutida/glp1-cerebro.webp',
+        alt:'Ilustração do eixo intestino-cérebro: uma alça intestinal embaixo e um caminho luminoso subindo até o cérebro em corte',
         cap:'O sinal chega ao hipotálamo, a região que regula a fome.'},
       gip:{tit:'GIP — o segundo hormônio da refeição',
         txt:'Também sai do intestino durante a refeição e age junto com o GLP-1 sobre o pâncreas, ajudando na liberação de insulina no momento certo. Agir nos dois ao mesmo tempo é o que a tirzepatida já faz — e a retatrutida mantém.',
-        sel:'✅ Medido em seres humanos', img:'img/retatrutida/pancreas.webp',
-        alt:'Ilustração do pâncreas com vasos sanguíneos e pontos luminosos representando a liberação de insulina',
+        sel:'✅ Medido em seres humanos', img:'img/retatrutida/gip-pancreas.webp',
+        alt:'Ilustração do pâncreas com vasos sanguíneos e microgotas luminosas de insulina indo para a corrente sanguínea',
         cap:'O pâncreas responde à refeição liberando insulina.'},
       glu:{tit:'Glucagon — o braço novo, e o menos conhecido',
         txt:'É o terceiro receptor, e o que diferencia a retatrutida das outras duas. A ideia em teste é que ele aumente o gasto de energia e mobilize gordura do fígado. Em fase 2 houve redução importante de gordura hepática; já a manutenção do gasto energético segue como hipótese, não como efeito estabelecido.',
-        sel:'🧪 Parte medido, parte ainda em investigação', img:'img/retatrutida/estomago.webp',
-        alt:'Ilustração do estômago com um fluxo luminoso saindo em direção ao intestino',
-        cap:'O trato digestivo é também onde aparecem os efeitos colaterais mais comuns.'}
+        sel:'🧪 Parte medido, parte ainda em investigação', img:'img/retatrutida/glucagon-figado.webp',
+        alt:'Ilustração do fígado e do tecido adiposo com brilho quente saindo, representando mobilização de gordura e gasto de energia',
+        cap:'A hipótese em teste é que este braço aumente o gasto de energia e mobilize gordura.'}
     };
     var abas = document.querySelectorAll('.abas [role=tab]');
     if (!abas.length) return;
