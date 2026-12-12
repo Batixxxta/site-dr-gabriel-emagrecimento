@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retatrutida: o que o estudo mostrou e o que ainda não se sabe | Dr. Gabriel Baptista</title>
+<meta name="description" content="A retatrutida é um agonista triplo (GLP-1, GIP e glucagon) em estudo de fase 3. Mova a dose e veja o que o estudo publicado no New England Journal of Medicine mediu: perda de peso, efeitos colaterais, e por que ela ainda não é um medicamento aprovado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --iris:#16165c;
+    --iris-shadow:#232269;
+    --iris-glow:#403cd5;
+    --iris-pulse:#5350cc;
+    --iris-border:#4846c6;
+    --lilac:#b1a6f6;
+    --cyan:#00b1ff;
+    --cyan-soft:#59b4ff;
+    --mint:#00ffaa;
+    --white:#ffffff;
+    --pearl:#f4f4f6;
+    --ash:#d8d8e3;
+    --fog:#9494a9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--iris);
+    color:var(--white);
+    font-family:Manrope,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    position:relative;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 1.4rem;}
+  h1,h2,h3{font-weight:700;line-height:1.08;letter-spacing:-0.02em;text-wrap:balance;}
+  .eyebrow{font-weight:700;font-size:0.76rem;letter-spacing:0.08em;color:var(--mint);text-transform:uppercase;display:inline-block;margin-bottom:0.9rem;}
+  .body-copy{font-weight:500;font-size:1.04rem;line-height:1.65;color:var(--ash);max-width:62ch;}
+  .body-copy strong{color:var(--white);}
+  section{padding:4.6rem 0;position:relative;}
+  @media(max-width:760px){section{padding:3rem 0;}}
+
+  /* --- fundo ambiente (glow fixo, bem sutil) --- */
+  .ambient{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+  .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:0.28;will-change:transform;}
+  .blob1{width:520px;height:520px;background:var(--iris-glow);top:-120px;left:-140px;animation:floatA 22s ease-in-out infinite;}
+  .blob2{width:460px;height:460px;background:var(--cyan);top:38vh;right:-160px;animation:floatB 26s ease-in-out infinite;opacity:0.14;}
+  .blob3{width:400px;height:400px;background:var(--mint);bottom:-120px;left:20vw;animation:floatC 24s ease-in-out infinite;opacity:0.1;}
+  @keyframes floatA{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,40px)}}
+  @keyframes floatB{0%,100%{transform:translate(0,0)}50%{transform:translate(-50px,60px)}}
+  @keyframes floatC{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-50px)}}
+  main{position:relative;z-index:1;}
+
+  /* --- barra de progresso de leitura --- */
+  #progress{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--cyan),var(--mint));z-index:100;transition:width 0.1s linear;}
+
+  /* --- nav --- */
+  nav{position:sticky;top:0;z-index:50;background:rgba(22,22,92,0.78);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,0.06);}
+  nav .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;}
+  nav a.back{font-size:0.86rem;font-weight:600;color:var(--cyan-soft);text-decoration:none;display:flex;align-items:center;gap:0.4rem;}
+  nav .crm{font-size:0.76rem;color:var(--fog);}
+  @media(max-width:600px){nav .crm{display:none;}}
+
+  /* --- hero --- */
+  .hero{padding-top:4.2rem;padding-bottom:1rem;text-align:center;}
+  .hero h1{font-size:clamp(2rem,6vw,3.6rem);margin:0 auto 1.2rem;max-width:18ch;}
+  .hero .body-copy{margin:0 auto 1.8rem;text-align:center;}
+  .hero-frame{position:relative;max-width:460px;margin:2.2rem auto 0;border-radius:28px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,0.5);}
+  .hero-frame img{width:100%;}
+  .hero-frame::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(22,22,92,0.55));}
+
+  /* reveal palavra a palavra */
+  .word-reveal{display:inline-block;overflow:hidden;}
+  .word-reveal .w{display:inline-block;opacity:0;transform:translateY(0.5em);transition:opacity 0.55s cubic-bezier(.2,.8,.2,1), transform 0.55s cubic-bezier(.2,.8,.2,1);}
+  .word-reveal.in .w{opacity:1;transform:translateY(0);}
+
+  /* reveal padrão (fade + sobe) */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity 0.7s ease, transform 0.7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* --- cards --- */
+  .card{background:var(--iris-shadow);border:1px solid var(--iris-border);border-radius:24px;padding:2.1rem;}
+  .section-head{margin-bottom:1.8rem;max-width:58ch;}
+  .section-head h2{font-size:clamp(1.6rem,3.6vw,2.4rem);}
+
+  /* --- bloco imagem+texto alternado, com parallax --- */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;align-items:center;}
+  .split.inv{direction:rtl;}
+  .split.inv > *{direction:ltr;}
+  @media(max-width:820px){.split{grid-template-columns:1fr;}.split.inv{direction:ltr;}}
+  .split-img{border-radius:24px;overflow:hidden;box-shadow:0 24px 54px rgba(0,0,0,0.45);position:relative;}
+  .split-img img{width:100%;display:block;}
+  .parallax{will-change:transform;}
+
+  .stat-mini{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(0,255,170,0.08);border:1px solid rgba(0,255,170,0.3);color:var(--mint);font-size:0.8rem;font-weight:700;border-radius:999px;padding:0.4rem 0.9rem;margin-bottom:1rem;}
+
+  /* --- grid orgao por orgao --- */
+  .organ-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;}
+  @media(max-width:900px){.organ-grid{grid-template-columns:1fr;}}
+  .organ-card{background:var(--iris-shadow);border:1px solid var(--iris-border);border-radius:22px;overflow:hidden;transition:transform 0.3s ease;}
+  .organ-card:hover{transform:translateY(-6px);}
+  .organ-card .organ-img{aspect-ratio:3/4;overflow:hidden;}
+  .organ-card .organ-img img{width:100%;height:100%;object-fit:cover;}
+  .organ-card .organ-body{padding:1.3rem 1.4rem 1.6rem;}
+  .organ-card h3{font-size:1.08rem;margin-bottom:0.5rem;color:var(--cyan-soft);}
+  .organ-card p{font-size:0.9rem;color:var(--ash);line-height:1.58;}
+
+  /* --- nota de escopo --- */
+  .nota-escopo{background:rgba(255,255,255,0.04);border:1px dashed rgba(255,255,255,0.22);border-radius:18px;padding:1.3rem 1.5rem;font-size:0.9rem;color:var(--ash);}
+  .nota-escopo strong{color:var(--white);}
+
+  /* --- cta --- */
+  .cta-box{background:linear-gradient(135deg,var(--iris-pulse),var(--iris-glow));border-radius:28px;padding:3rem 2rem;text-align:center;}
+  .cta-box h2{font-size:clamp(1.5rem,3.4vw,2.1rem);margin-bottom:0.8rem;}
+  .cta-box p{color:#e3e2fb;margin-bottom:1.5rem;}
+  .pill{display:inline-flex;align-items:center;background:var(--white);color:var(--iris);font-weight:700;font-size:1rem;border-radius:9999px;padding:0.95rem 1.8rem;text-decoration:none;border:none;box-shadow:0 10px 30px rgba(0,0,0,0.3);}
+
+  /* --- referencias --- */
+  .ref{font-size:0.82rem;color:var(--fog);word-break:break-word;line-height:1.7;}
+  .ref a{color:var(--cyan-soft);text-decoration:none;}
+  footer{padding:2rem 0 3rem;text-align:center;color:var(--fog);font-size:0.78rem;}
+
+  @media (prefers-reduced-motion: reduce){
+    .blob{animation:none !important;}
+    .reveal, .word-reveal .w{transition:none !important;opacity:1 !important;transform:none !important;}
+  }
+
+  .split-img.vert{max-width:430px;margin:0 auto;}
+  .hero-frame.vert{max-width:380px;}
+  .rotulos{list-style:none;padding:0;margin:1.1rem 0 0;display:grid;gap:0.55rem;}
+  .rotulos li{display:flex;gap:0.7rem;align-items:flex-start;font-size:0.92rem;color:var(--ash);line-height:1.45;}
+  .rotulos b{color:var(--white);font-weight:700;}
+  .rotulos .bolinha{flex:0 0 auto;width:0.62rem;height:0.62rem;border-radius:50%;margin-top:0.42rem;box-shadow:0 0 0 3px rgba(255,255,255,0.06);}
+
+  .split-img.vert{max-width:430px;margin:0 auto;}
+  .hero-frame.vert{max-width:380px;}
+  .rotulos{list-style:none;padding:0;margin:1.1rem 0 0;display:grid;gap:0.55rem;}
+  .rotulos li{display:flex;gap:0.7rem;align-items:flex-start;font-size:0.92rem;color:var(--ash);line-height:1.45;}
+  .rotulos b{color:var(--white);font-weight:700;}
+  .rotulos .bolinha{flex:0 0 auto;width:0.62rem;height:0.62rem;border-radius:50%;margin-top:0.42rem;box-shadow:0 0 0 3px rgba(255,255,255,0.06);}
+  /* ---------- peças interativas da retatrutida ---------- */
+  .dial{background:rgba(255,255,255,.045);border:1px solid rgba(177,166,246,.26);border-radius:22px;padding:1.6rem 1.4rem 1.3rem;}
+  .dial-topo{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:.4rem;}
+  .dial-dose{font-size:1.05rem;color:var(--lilac);font-weight:600;letter-spacing:.01em;}
+  .dial-num{font-size:clamp(2.9rem,11vw,4.4rem);line-height:.95;font-weight:700;color:var(--white);font-variant-numeric:tabular-nums;}
+  .dial-num small{font-size:.38em;font-weight:600;color:var(--fog);margin-left:.15em;}
+  .dial-legenda{color:var(--ash);font-size:.95rem;margin-top:.1rem;}
+  .barra{height:14px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:1rem 0 .3rem;}
+  .barra i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--mint));width:0;transition:width .45s cubic-bezier(.22,1,.36,1);}
+  .dial input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:42px;background:transparent;margin:.9rem 0 .2rem;cursor:grab;display:block;}
+  .dial input[type=range]:active{cursor:grabbing;}
+  .dial input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:rgba(255,255,255,.14);}
+  .dial input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:rgba(255,255,255,.14);}
+  .dial input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-13px;border-radius:50%;background:var(--white);border:3px solid var(--cyan);box-shadow:0 2px 14px rgba(0,177,255,.5);}
+  .dial input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;background:var(--white);border:3px solid var(--cyan);box-shadow:0 2px 14px rgba(0,177,255,.5);}
+  .dial input[type=range]:focus-visible{outline:3px solid var(--mint);outline-offset:6px;border-radius:99px;}
+  .dial-passos{display:flex;justify-content:space-between;font-size:.78rem;color:var(--fog);padding:0 2px;}
+  .dial-passos span{flex:1;text-align:center;}
+  .dial-passos span:first-child{text-align:left;} .dial-passos span:last-child{text-align:right;}
+  .dial-passos span[data-on="1"]{color:var(--mint);font-weight:700;}
+  .dial-par{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.3rem;}
+  .dial-par div{background:rgba(0,0,0,.2);border-radius:14px;padding:.85rem .9rem;}
+  .dial-par b{display:block;font-size:1.5rem;color:var(--white);font-variant-numeric:tabular-nums;line-height:1.1;}
+  .dial-par span{font-size:.82rem;color:var(--fog);line-height:1.35;display:block;margin-top:.25rem;}
+  .dial-frase{margin-top:1.1rem;color:var(--ash);font-size:.97rem;line-height:1.5;min-height:3.4em;}
+  .dial-frase b{color:var(--white);}
+  .puxe{display:inline-flex;align-items:center;gap:.45rem;font-size:.86rem;color:var(--mint);margin-bottom:.1rem;}
+  .puxe svg{width:17px;height:17px;}
+  @media(max-width:560px){.dial-par{grid-template-columns:1fr;}}
+
+  .abas{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.1rem;}
+  .abas button{font:inherit;font-size:.95rem;font-weight:600;color:var(--ash);background:rgba(255,255,255,.05);border:1px solid rgba(177,166,246,.3);border-radius:99px;padding:.6rem 1.1rem;cursor:pointer;transition:background .2s,color .2s,border-color .2s;}
+  .abas button:hover{background:rgba(255,255,255,.1);}
+  .abas button[aria-selected="true"]{background:var(--lilac);border-color:var(--lilac);color:#14124a;}
+  .abas button:focus-visible{outline:3px solid var(--mint);outline-offset:3px;}
+  .painel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:1.6rem;align-items:center;background:rgba(255,255,255,.04);border:1px solid rgba(177,166,246,.2);border-radius:20px;padding:1.4rem;}
+  .painel h3{font-size:1.25rem;margin:0 0 .6rem;color:var(--white);}
+  .painel p{color:var(--ash);line-height:1.6;margin:0 0 .7rem;}
+  .painel .sel{font-size:.82rem;color:var(--fog);}
+  .painel img{width:100%;border-radius:14px;display:block;}
+  .painel figure{margin:0;}
+  .painel figcaption{font-size:.78rem;color:var(--fog);margin-top:.45rem;line-height:1.4;}
+  @media(max-width:760px){.painel{grid-template-columns:1fr;}}
+
+  .escada{display:grid;gap:.7rem;}
+  .degrau{display:grid;grid-template-columns:minmax(118px,auto) 1fr;gap:1rem;align-items:center;background:rgba(255,255,255,.04);border:1px solid rgba(177,166,246,.18);border-radius:14px;padding:.8rem 1rem;}
+  .degrau.alvo{border-color:var(--mint);background:rgba(0,255,170,.07);}
+  .degrau b{color:var(--white);font-size:1rem;}
+  .pontos{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;}
+  .pontos i{width:13px;height:13px;border-radius:50%;background:rgba(255,255,255,.17);display:inline-block;}
+  .pontos i.on1{background:var(--cyan);} .pontos i.on2{background:var(--lilac);} .pontos i.on3{background:var(--mint);}
+  .pontos em{font-style:normal;font-size:.82rem;color:var(--fog);margin-left:.4rem;}
+  @media(max-width:520px){.degrau{grid-template-columns:1fr;gap:.4rem;}}
+</style>
+</head>
+<body>
+
+<div class="ambient">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+</div>
+<div id="progress"></div>
+
+<nav>
+  <div class="wrap">
+    <a class="back" href="index.html">&larr; voltar para o site</a>
+    <span class="crm">Dr. Gabriel Baptista · CRM-RJ 52-131692-3</span>
+  </div>
+</nav>
+
+<main>
+
+<section class="hero wrap">
+  <span class="eyebrow">Retatrutida, explicada</span>
+  <h1><span class="word-reveal" id="heroTitle"></span></h1>
+  <p class="body-copy">Ela aparece nas redes como "a próxima caneta", sempre com um número grande do lado. <strong>Arraste a dose</strong> e veja as duas coisas que andam juntas.</p>
+</section>
+
+<section class="wrap" style="padding-top:0;">
+  <div class="dial">
+    <span class="puxe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7L4 12l4 5M16 7l4 5-4 5"/></svg> arraste, ou use as setas do teclado</span>
+    <div class="dial-topo">
+      <div>
+        <div class="dial-dose" id="dDose">Placebo (injeção sem o medicamento)</div>
+        <div class="dial-num"><span id="dPeso">3,9</span><small>% do peso</small></div>
+        <div class="dial-legenda">perda de peso média em 80 semanas</div>
+      </div>
+    </div>
+    <div class="barra"><i id="dBarra"></i></div>
+    <label for="doseRange" class="sr-only" style="position:absolute;left:-9999px;">Dose de retatrutida</label>
+    <input type="range" id="doseRange" min="0" max="3" step="1" value="0"
+           aria-describedby="dFrase" aria-valuetext="Placebo">
+    <div class="dial-passos" id="dPassos">
+      <span data-on="1">Placebo</span><span>4 mg</span><span>9 mg</span><span>12 mg</span>
+    </div>
+    <div class="dial-par">
+      <div><b id="dVs">—</b><span>a mais que o placebo, em peso perdido</span></div>
+      <div><b id="dParou">4,9%</b><span>pararam o tratamento por efeito colateral<sup>*</sup></span></div>
+    </div>
+    <p class="dial-frase" id="dFrase" aria-live="polite"><b>Comece arrastando.</b> O grupo do placebo também perdeu peso: todo mundo no estudo recebeu orientação de dieta e atividade física.</p>
+    <p class="sel" style="font-size:.76rem;color:var(--fog);margin-top:.9rem;line-height:1.5;"><sup>*</sup> Perda de peso: resultado publicado no New England Journal of Medicine, análise por intenção de tratar. Taxas de interrupção: dados apresentados pela fabricante no congresso da American Diabetes Association, junho de 2026 — o artigo publicado descreve os efeitos adversos mais comuns como gastrointestinais, sem detalhar essas porcentagens.</p>
+  </div>
+</section>
+
+<section class="wrap" style="padding-top:1.6rem;">
+  <p class="body-copy reveal">O número existe e foi publicado. Mas ele muda conforme a dose, vem com efeitos colaterais que também mudam conforme a dose, e carrega uma informação que quase nunca acompanha o número: <strong>a retatrutida ainda não é um medicamento aprovado</strong>.</p>
+</section>
+
+<section class="wrap">
+  <div class="nota-escopo reveal">
+    <strong>⚠️ Antes de qualquer número: a retatrutida não está aprovada à venda.</strong> Não tem aprovação da Anvisa nem do FDA, dos Estados Unidos. Ela está em estudo de fase 3. A Anvisa publicou alerta sobre produtos vendidos com esse nome em julho de 2026. Então, se alguém te oferecer retatrutida hoje — em farmácia de manipulação, por rede social ou por aplicativo de mensagem —, não é medicamento aprovado: é um produto sem controle de origem, de dose e de pureza, e você não tem como saber o que está tomando.
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="section-head reveal">
+    <span class="eyebrow">Primeiro, o que ela é</span>
+    <h2>Uma molécula que fala com três receptores</h2>
+  </div>
+  <p class="body-copy reveal">Os medicamentos dessa família imitam hormônios que o seu corpo já produz quando você come. A diferença entre eles é <strong>com quantos desses hormônios cada um consegue conversar</strong>.</p>
+  <div class="escada reveal" style="margin:1.4rem 0 2rem;">
+    <div class="degrau">
+      <b>Semaglutida</b>
+      <div class="pontos"><i class="on1"></i><i></i><i></i><em>1 receptor — GLP-1</em></div>
+    </div>
+    <div class="degrau">
+      <b>Tirzepatida</b>
+      <div class="pontos"><i class="on1"></i><i class="on2"></i><i></i><em>2 receptores — GLP-1 e GIP</em></div>
+    </div>
+    <div class="degrau alvo">
+      <b>Retatrutida</b>
+      <div class="pontos"><i class="on1"></i><i class="on2"></i><i class="on3"></i><em>3 receptores — GLP-1, GIP e glucagon</em></div>
+    </div>
+  </div>
+
+  <p class="body-copy reveal" style="margin-bottom:1rem;">Toque em cada receptor para ver o que ele faz no corpo — e o quanto disso já foi medido em gente.</p>
+  <div class="abas reveal" role="tablist" aria-label="Os três receptores">
+    <button role="tab" id="t-glp1" aria-controls="p-receptor" aria-selected="true" data-r="glp1">GLP-1</button>
+    <button role="tab" id="t-gip" aria-controls="p-receptor" aria-selected="false" data-r="gip">GIP</button>
+    <button role="tab" id="t-glu" aria-controls="p-receptor" aria-selected="false" data-r="glu">Glucagon</button>
+  </div>
+  <div class="painel reveal" id="p-receptor" role="tabpanel" aria-labelledby="t-glp1">
+    <div>
+      <h3 id="rTit">GLP-1 — o caminho mais bem medido</h3>
+      <p id="rTxt">É o hormônio que o intestino libera quando a comida chega. Ele avisa o cérebro de que você comeu, segura a saída do alimento do estômago e melhora a resposta da insulina depois da refeição. É o mesmo caminho da semaglutida, e o mais estudado dos três.</p>
+      <p class="sel" id="rSel">✅ Medido em seres humanos</p>
+    </div>
+    <figure>
+      <img id="rImg" src="img/retatrutida/cerebro.webp" alt="Ilustração do cérebro em corte, com o hipotálamo destacado e um caminho luminoso subindo do tronco cerebral" width="860" height="484" loading="lazy" decoding="async">
+      <figcaption id="rCap">O sinal chega ao hipotálamo, a região que regula a fome.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="split reveal">
+    <div>
+      <span class="stat-mini">80 semanas, uma injeção por semana</span>
+      <h2 style="margin-bottom:1rem;">O que o estudo mediu</h2>
+      <p class="body-copy">O resultado de fase 3 foi publicado no <strong>New England Journal of Medicine em novembro de 2026</strong>, com <strong>2.339 adultos com obesidade e sem diabetes</strong>.</p>
+      <p class="body-copy" style="margin-top:.8rem;">Os números que você moveu lá em cima são esses: 17,6% na dose de 4 mg, 23,7% na de 9 mg e 25,0% na de 12 mg, contra 3,9% no placebo.</p>
+      <p class="body-copy" style="margin-top:.8rem;">🔑 O detalhe que costuma cair fora do post: <strong>o número depende da dose</strong>. O 25% é o resultado da dose mais alta estudada, não de "tomar retatrutida".</p>
+    </div>
+    <figure style="margin:0;">
+      <img src="img/retatrutida/injecao.webp" alt="Corte da pele mostrando uma agulha fina entrando na camada de gordura logo abaixo da pele" width="860" height="484" loading="lazy" decoding="async" style="width:100%;border-radius:16px;display:block;">
+      <figcaption style="font-size:.8rem;color:var(--fog);margin-top:.5rem;line-height:1.45;">A aplicação é subcutânea: na camada de gordura logo abaixo da pele, uma vez por semana.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="section-head reveal">
+    <span class="eyebrow">A parte que separa ciência de propaganda</span>
+    <h2>O que já foi medido e o que ainda é hipótese</h2>
+  </div>
+  <p class="body-copy reveal">Uma molécula em estudo tem efeitos demonstrados e efeitos esperados. Misturar os dois é como a informação vira propaganda sem ninguém mentir uma única vez.</p>
+  <div class="organ-grid">
+    <div class="organ-card reveal">
+      <div class="organ-body">
+        <h3>✅ Medido</h3>
+        <p>A perda de peso que você moveu no controle acima. O aumento da saciedade, o retardo do esvaziamento gástrico e a melhora da resposta da insulina, pela via do GLP-1. A redução importante de gordura no fígado, vista em estudo de fase 2. E os efeitos colaterais — que também são resultado medido.</p>
+      </div>
+    </div>
+    <div class="organ-card reveal">
+      <div class="organ-body">
+        <h3>🧪 Hipótese</h3>
+        <p>A manutenção do gasto energético ao longo do emagrecimento — a própria fabricante apresenta isso como <em>sugerido</em> por estudos iniciais, não como demonstrado. E o braço do glucagon, que é o menos caracterizado em seres humanos. São as perguntas do estudo, não as respostas dele.</p>
+      </div>
+    </div>
+  </div>
+  <p class="body-copy reveal" style="margin-top:1.4rem;">E uma comparação que <strong>este estudo não fez</strong>: retatrutida contra tirzepatida, cara a cara. Sem esse estudo, dizer que uma emagrece mais que a outra é comparar números de pesquisas diferentes, com pessoas diferentes — o que não sustenta a conclusão.</p>
+</section>
+
+<section class="wrap">
+  <div class="section-head reveal">
+    <span class="eyebrow">O outro lado do número</span>
+    <h2>Efeitos colaterais, e quanta gente desistiu</h2>
+  </div>
+  <p class="body-copy reveal">No artigo publicado, os efeitos adversos mais comuns foram <strong>gastrointestinais</strong> — o mesmo perfil já conhecido dessa família: náusea, vômito, diarreia e constipação, em geral mais fortes no começo e a cada aumento de dose.</p>
+  <p class="body-copy reveal" style="margin-top:.8rem;">Volte ao controle do começo da página e repare no segundo número: <strong>a interrupção por efeito adverso cresceu junto com a dose</strong> — cerca de 4% na dose de 4 mg, 7% na de 9 mg e 11% na de 12 mg, contra cerca de 5% no placebo.</p>
+  <p class="body-copy reveal" style="margin-top:.8rem;">🔑 As duas informações se leem juntas: <strong>a dose que entregou o maior emagrecimento foi também a que mais fez gente parar</strong>. É esse equilíbrio que uma consulta existe para avaliar — e que nenhum número isolado resolve.</p>
+</section>
+
+<section class="wrap">
+  <div class="section-head reveal">
+    <span class="eyebrow">O limite honesto</span>
+    <h2>O que a fase 3 ainda não responde</h2>
+  </div>
+  <p class="body-copy reveal">O estudo acompanhou <strong>80 semanas de uso contínuo</strong>. Ele não respondeu — porque não era essa a pergunta — <strong>o que acontece depois de parar</strong>. Não existe, hoje, dado publicado desse estudo sobre quanto peso volta quando a injeção é interrompida.</p>
+  <p class="body-copy reveal" style="margin-top:.8rem;">Essa pergunta não é pequena. Com os medicamentos dessa família que já têm anos de uso, a interrupção costuma ser seguida de reganho de parte do peso perdido. É uma informação que pesa na decisão de começar, e que merece estar na mesa desde o primeiro dia.</p>
+  <p class="body-copy reveal" style="margin-top:.8rem;">Também não há aqui uma data de chegada. O pedido de registro foi sinalizado pela fabricante, mas <strong>as fontes divergem sobre o prazo</strong> — então esta página não dá data. Quando houver aprovação de verdade, ela vai ser notícia.</p>
+  <p class="body-copy reveal" style="margin-top:.8rem;"><strong>E se você vir um número maior que 25%?</strong> Não é invenção: sai de <strong>análises diferentes do mesmo estudo</strong> — por exemplo, contando só quem conseguiu seguir o tratamento até o fim — e de material de divulgação. O 25,0% é o resultado principal publicado, o que conta todos os participantes sorteados, inclusive quem interrompeu. É o mais conservador, e é por isso que ele é o que está aqui.</p>
+</section>
+
+<section class="wrap">
+  <div class="cta-box reveal">
+    <h2>Quer saber o que serve para o seu caso?</h2>
+    <p>Nada nesta página é prescrição, e nenhum número de estudo substitui uma avaliação. Tratar obesidade é decidir com quem está olhando a sua história, os seus exames e os seus riscos — não com quem está olhando a sua balança.</p>
+    <p style="margin-top:1rem;"><a class="pill" href="index.html">Agendar uma consulta</a></p>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 style="font-size:1.1rem;margin-bottom:0.8rem;" class="reveal">Referências</h2>
+  <ul class="ref reveal">
+    <li>Jastreboff AM, Kaplan LM, Davies MJ, Wilding JPH, et al.; TRIUMPH-1 Investigators. Retatrutide, a Triple Hormone Receptor Agonist, for Treatment of Obesity. <em>N Engl J Med.</em> 2026 Nov 5;395(18):1781-1793 — <a href="https://doi.org/10.1056/NEJMoa2604169" target="_blank" rel="noopener">doi: 10.1056/NEJMoa2604169</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42814954/" target="_blank" rel="noopener">PubMed 42814954</a></li>
+    <li>Registro do ensaio clínico TRIUMPH-1: <a href="https://clinicaltrials.gov/study/NCT05929066" target="_blank" rel="noopener">NCT05929066</a>, em ClinicalTrials.gov</li>
+    <li>Dados de eventos adversos e de interrupção por dose apresentados pela fabricante no congresso da American Diabetes Association, junho de 2026</li>
+    <li>Agência Nacional de Vigilância Sanitária (Anvisa) — alerta sobre produtos irregulares comercializados como retatrutida, julho de 2026</li>
+  </ul>
+  <p class="body-copy reveal" style="margin-top:1rem;font-size:0.92rem;color:var(--fog);">O estudo TRIUMPH-1 foi financiado pela Eli Lilly and Company, fabricante da molécula. Isso não invalida o resultado — estudos de fase 3 são financiados pelos fabricantes como regra —, mas é uma informação que o leitor tem o direito de ter ao lado do número. Página escrita em dezembro de 2026; se você está lendo muito depois disso, confira se o status de aprovação mudou.</p>
+</section>
+</main>
+
+<footer>Dr. Gabriel Baptista · CRM-RJ 52-131692-3</footer>
+
+<script>
+  // titulo do hero, palavra por palavra
+  (function(){
+    var titulo = "O número depende da dose";
+    var host = document.getElementById('heroTitle');
+    titulo.split(' ').forEach(function(palavra, i){
+      var span = document.createElement('span');
+      span.className = 'w';
+      span.style.transitionDelay = (i*0.05) + 's';
+      span.textContent = palavra + ' ';
+      host.appendChild(span);
+    });
+  })();
+
+  // reveal ao rolar
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.15});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+    var ioWord = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); ioWord.unobserve(e.target); }
+      });
+    }, {threshold:0.4});
+    document.querySelectorAll('.word-reveal').forEach(function(el){ ioWord.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal, .word-reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // parallax leve nas imagens dos blocos split
+  (function(){
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var mul = reduced ? 0 : 1;
+    var els = Array.prototype.slice.call(document.querySelectorAll('.parallax'));
+    function update(){
+      for (var i=0;i<els.length;i++){
+        var el = els[i];
+        var speed = parseFloat(el.getAttribute('data-speed')) || 0.05;
+        var rect = el.getBoundingClientRect();
+        var centerOffset = (rect.top + rect.height/2) - window.innerHeight/2;
+        var shift = Math.max(-40, Math.min(40, -centerOffset*speed*mul));
+        el.style.transform = 'translateY(' + shift.toFixed(1) + 'px) scale(1.08)';
+      }
+      requestAnimationFrame(update);
+    }
+    update();
+  })();
+
+  // barra de progresso de leitura
+  (function(){
+    var bar = document.getElementById('progress');
+    function update(){
+      var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      var pct = Math.min(100, (window.scrollY / max) * 100);
+      bar.style.width = pct + '%';
+    }
+    window.addEventListener('scroll', update, {passive:true});
+    window.addEventListener('resize', update);
+    update();
+  })();
+
+  /* ---------- o controle de dose ---------- */
+  (function(){
+    var DOSES = [
+      {rot:'Placebo (injeção sem o medicamento)', curto:'Placebo', peso:3.9, parou:4.9, vs:null,
+       frase:'O grupo do placebo também perdeu peso: todo mundo no estudo recebeu orientação de dieta e atividade física. É contra este valor que as doses são comparadas.'},
+      {rot:'4 mg por semana', curto:'4 mg', peso:17.6, parou:4.1, vs:13.7,
+       frase:'Na menor dose estudada, a perda já é bem maior que a do placebo — e a interrupção por efeito colateral ficou <b>parecida com a do placebo</b>.'},
+      {rot:'9 mg por semana', curto:'9 mg', peso:23.7, parou:6.9, vs:19.8,
+       frase:'Subindo a dose, o emagrecimento sobe — e a proporção de quem parou por efeito colateral <b>começa a subir junto</b>.'},
+      {rot:'12 mg por semana', curto:'12 mg', peso:25.0, parou:11.3, vs:21.1,
+       frase:'Esta é a dose do número que você vê nas redes. Repare: <b>entre 9 e 12 mg o peso perdido sobe pouco (1,3 ponto), e a interrupção quase dobra</b>. Mais dose não é automaticamente melhor.'}
+    ];
+    var r = document.getElementById('doseRange');
+    if (!r) return;
+    var eDose=document.getElementById('dDose'), ePeso=document.getElementById('dPeso'),
+        eBarra=document.getElementById('dBarra'), eVs=document.getElementById('dVs'),
+        eParou=document.getElementById('dParou'), eFrase=document.getElementById('dFrase'),
+        passos=document.getElementById('dPassos').getElementsByTagName('span');
+    function num(n){ return n.toFixed(1).replace('.', ','); }
+    function pinta(){
+      var d = DOSES[+r.value];
+      eDose.textContent = d.rot;
+      ePeso.textContent = num(d.peso);
+      eBarra.style.width = (d.peso / 25 * 100) + '%';
+      eVs.textContent = d.vs === null ? '—' : ('+' + num(d.vs) + ' pontos');
+      eParou.textContent = num(d.parou) + '%';
+      eFrase.innerHTML = d.frase;
+      r.setAttribute('aria-valuetext', d.curto + ', ' + num(d.peso) + ' por cento de perda de peso');
+      for (var i=0;i<passos.length;i++) passos[i].setAttribute('data-on', i === +r.value ? '1' : '0');
+    }
+    r.addEventListener('input', pinta);
+    pinta();
+  })();
+
+  /* ---------- os três receptores ---------- */
+  (function(){
+    var R = {
+      glp1:{tit:'GLP-1 — o caminho mais bem medido',
+        txt:'É o hormônio que o intestino libera quando a comida chega. Ele avisa o cérebro de que você comeu, segura a saída do alimento do estômago e melhora a resposta da insulina depois da refeição. É o mesmo caminho da semaglutida, e o mais estudado dos três.',
+        sel:'✅ Medido em seres humanos', img:'img/retatrutida/cerebro.webp',
+        alt:'Ilustração do cérebro em corte, com o hipotálamo destacado e um caminho luminoso subindo do tronco cerebral',
+        cap:'O sinal chega ao hipotálamo, a região que regula a fome.'},
+      gip:{tit:'GIP — o segundo hormônio da refeição',
+        txt:'Também sai do intestino durante a refeição e age junto com o GLP-1 sobre o pâncreas, ajudando na liberação de insulina no momento certo. Agir nos dois ao mesmo tempo é o que a tirzepatida já faz — e a retatrutida mantém.',
+        sel:'✅ Medido em seres humanos', img:'img/retatrutida/pancreas.webp',
+        alt:'Ilustração do pâncreas com vasos sanguíneos e pontos luminosos representando a liberação de insulina',
+        cap:'O pâncreas responde à refeição liberando insulina.'},
+      glu:{tit:'Glucagon — o braço novo, e o menos conhecido',
+        txt:'É o terceiro receptor, e o que diferencia a retatrutida das outras duas. A ideia em teste é que ele aumente o gasto de energia e mobilize gordura do fígado. Em fase 2 houve redução importante de gordura hepática; já a manutenção do gasto energético segue como hipótese, não como efeito estabelecido.',
+        sel:'🧪 Parte medido, parte ainda em investigação', img:'img/retatrutida/estomago.webp',
+        alt:'Ilustração do estômago com um fluxo luminoso saindo em direção ao intestino',
+        cap:'O trato digestivo é também onde aparecem os efeitos colaterais mais comuns.'}
+    };
+    var abas = document.querySelectorAll('.abas [role=tab]');
+    if (!abas.length) return;
+    var tit=document.getElementById('rTit'), txt=document.getElementById('rTxt'),
+        sel=document.getElementById('rSel'), img=document.getElementById('rImg'),
+        cap=document.getElementById('rCap'), painel=document.getElementById('p-receptor');
+    function mostra(botao){
+      var d = R[botao.getAttribute('data-r')];
+      if (!d) return;
+      for (var i=0;i<abas.length;i++) abas[i].setAttribute('aria-selected', abas[i]===botao ? 'true' : 'false');
+      tit.textContent=d.tit; txt.textContent=d.txt; sel.textContent=d.sel;
+      img.setAttribute('src',d.img); img.setAttribute('alt',d.alt); cap.textContent=d.cap;
+      painel.setAttribute('aria-labelledby', botao.id);
+    }
+    for (var i=0;i<abas.length;i++){
+      abas[i].addEventListener('click', function(){ mostra(this); });
+      abas[i].addEventListener('keydown', function(e){
+        var lista = Array.prototype.slice.call(abas), j = lista.indexOf(this), alvo = null;
+        if (e.key === 'ArrowRight') alvo = lista[(j+1) % lista.length];
+        else if (e.key === 'ArrowLeft') alvo = lista[(j-1+lista.length) % lista.length];
+        if (alvo) { e.preventDefault(); alvo.focus(); mostra(alvo); }
+      });
+    }
+  })();
+</script>
+
+</body>
+</html>
