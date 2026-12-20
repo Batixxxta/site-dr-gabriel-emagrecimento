@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semaglutida nacional mais barata é mais fraca? | Dr. Gabriel Baptista</title>
+<meta name="description" content="A semaglutida nacional é mais fraca que o original? Uma história simples sobre preço, bioequivalência (a faixa de 80% a 125% da Anvisa) e por que a decisão é na consulta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --iris:#16165c;
+    --iris-shadow:#232269;
+    --iris-glow:#403cd5;
+    --iris-pulse:#5350cc;
+    --iris-border:#4846c6;
+    --lilac:#b1a6f6;
+    --cyan:#00b1ff;
+    --cyan-soft:#59b4ff;
+    --mint:#00ffaa;
+    --white:#ffffff;
+    --pearl:#f4f4f6;
+    --ash:#d8d8e3;
+    --fog:#9494a9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--iris);
+    color:var(--white);
+    font-family:Manrope,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    position:relative;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 1.4rem;}
+  h1,h2,h3{font-weight:700;line-height:1.08;letter-spacing:-0.02em;text-wrap:balance;}
+  .eyebrow{font-weight:700;font-size:0.76rem;letter-spacing:0.08em;color:var(--mint);text-transform:uppercase;display:inline-block;margin-bottom:0.9rem;}
+  .body-copy{font-weight:500;font-size:1.04rem;line-height:1.65;color:var(--ash);max-width:62ch;}
+  .body-copy strong{color:var(--white);}
+  section{padding:4.6rem 0;position:relative;}
+  @media(max-width:760px){section{padding:3rem 0;}}
+
+  /* --- fundo ambiente (glow fixo, bem sutil) --- */
+  .ambient{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+  .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:0.28;will-change:transform;}
+  .blob1{width:520px;height:520px;background:var(--iris-glow);top:-120px;left:-140px;animation:floatA 22s ease-in-out infinite;}
+  .blob2{width:460px;height:460px;background:var(--cyan);top:38vh;right:-160px;animation:floatB 26s ease-in-out infinite;opacity:0.14;}
+  .blob3{width:400px;height:400px;background:var(--mint);bottom:-120px;left:20vw;animation:floatC 24s ease-in-out infinite;opacity:0.1;}
+  @keyframes floatA{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,40px)}}
+  @keyframes floatB{0%,100%{transform:translate(0,0)}50%{transform:translate(-50px,60px)}}
+  @keyframes floatC{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-50px)}}
+  main{position:relative;z-index:1;}
+
+  /* --- barra de progresso de leitura --- */
+  #progress{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--cyan),var(--mint));z-index:100;transition:width 0.1s linear;}
+
+  /* --- nav --- */
+  nav{position:sticky;top:0;z-index:50;background:rgba(22,22,92,0.78);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,0.06);}
+  nav .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;}
+  nav a.back{font-size:0.86rem;font-weight:600;color:var(--cyan-soft);text-decoration:none;display:flex;align-items:center;gap:0.4rem;}
+  nav .crm{font-size:0.76rem;color:var(--fog);}
+  @media(max-width:600px){nav .crm{display:none;}}
+
+  /* 12/12/2026: os atributos width/height das imagens estavam esticando a arte
+     (todas renderizavam com 1146 px de altura, fosse qual fosse a largura).
+     Com height:auto a proporcao da imagem manda, e o atributo so serve de
+     reserva de espaco contra pulo de layout. */
+  img{height:auto;}
+  /* --- hero --- */
+  .hero{padding-top:4.2rem;padding-bottom:1rem;text-align:center;}
+  .hero h1{font-size:clamp(2rem,6vw,3.6rem);margin:0 auto 1.2rem;max-width:18ch;}
+  .hero .body-copy{margin:0 auto 1.8rem;text-align:center;}
+  .hero-frame{position:relative;max-width:460px;margin:2.2rem auto 0;border-radius:28px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,0.5);}
+  .hero-frame img{width:100%;}
+  .hero-frame::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(22,22,92,0.55));}
+
+  /* reveal palavra a palavra */
+  .word-reveal{display:inline-block;overflow:hidden;}
+  .word-reveal .w{display:inline-block;opacity:0;transform:translateY(0.5em);transition:opacity 0.55s cubic-bezier(.2,.8,.2,1), transform 0.55s cubic-bezier(.2,.8,.2,1);}
+  .word-reveal.in .w{opacity:1;transform:translateY(0);}
+
+  /* reveal padrão (fade + sobe) */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity 0.7s ease, transform 0.7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* --- cards --- */
+  .card{background:var(--iris-shadow);border:1px solid var(--iris-border);border-radius:24px;padding:2.1rem;}
+  .section-head{margin-bottom:1.8rem;max-width:58ch;}
+  .section-head h2{font-size:clamp(1.6rem,3.6vw,2.4rem);}
+
+  /* --- bloco imagem+texto alternado, com parallax --- */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;align-items:center;}
+  .split.inv{direction:rtl;}
+  .split.inv > *{direction:ltr;}
+  @media(max-width:820px){.split{grid-template-columns:1fr;}.split.inv{direction:ltr;}}
+  .split-img{border-radius:24px;overflow:hidden;box-shadow:0 24px 54px rgba(0,0,0,0.45);position:relative;}
+  .split-img img{width:100%;display:block;}
+  .parallax{will-change:transform;}
+
+  .stat-mini{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(0,255,170,0.08);border:1px solid rgba(0,255,170,0.3);color:var(--mint);font-size:0.8rem;font-weight:700;border-radius:999px;padding:0.4rem 0.9rem;margin-bottom:1rem;}
+
+  /* --- grid orgao por orgao --- */
+  .organ-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;}
+  @media(max-width:900px){.organ-grid{grid-template-columns:1fr;}}
+  .organ-card{background:var(--iris-shadow);border:1px solid var(--iris-border);border-radius:22px;overflow:hidden;transition:transform 0.3s ease;}
+  .organ-card:hover{transform:translateY(-6px);}
+  .organ-card .organ-img{aspect-ratio:3/4;overflow:hidden;}
+  .organ-card .organ-img img{width:100%;height:100%;object-fit:cover;}
+  .organ-card .organ-body{padding:1.3rem 1.4rem 1.6rem;}
+  .organ-card h3{font-size:1.08rem;margin-bottom:0.5rem;color:var(--cyan-soft);}
+  .organ-card p{font-size:0.9rem;color:var(--ash);line-height:1.58;}
+
+  /* --- nota de escopo --- */
+  .nota-escopo{background:rgba(255,255,255,0.04);border:1px dashed rgba(255,255,255,0.22);border-radius:18px;padding:1.3rem 1.5rem;font-size:0.9rem;color:var(--ash);}
+  .nota-escopo strong{color:var(--white);}
+
+  /* --- cta --- */
+  .cta-box{background:linear-gradient(135deg,var(--iris-pulse),var(--iris-glow));border-radius:28px;padding:3rem 2rem;text-align:center;}
+  .cta-box h2{font-size:clamp(1.5rem,3.4vw,2.1rem);margin-bottom:0.8rem;}
+  .cta-box p{color:#e3e2fb;margin-bottom:1.5rem;}
+  .pill{display:inline-flex;align-items:center;background:var(--white);color:var(--iris);font-weight:700;font-size:1rem;border-radius:9999px;padding:0.95rem 1.8rem;text-decoration:none;border:none;box-shadow:0 10px 30px rgba(0,0,0,0.3);}
+
+  /* --- referencias --- */
+  .ref{font-size:0.82rem;color:var(--fog);word-break:break-word;line-height:1.7;}
+  .ref a{color:var(--cyan-soft);text-decoration:none;}
+  footer{padding:2rem 0 3rem;text-align:center;color:var(--fog);font-size:0.78rem;}
+
+  @media (prefers-reduced-motion: reduce){
+    .blob{animation:none !important;}
+    .reveal, .word-reveal .w{transition:none !important;opacity:1 !important;transform:none !important;}
+  }
+
+  .split-img.vert{max-width:430px;margin:0 auto;}
+  .hero-frame.vert{max-width:380px;}
+  .rotulos{list-style:none;padding:0;margin:1.1rem 0 0;display:grid;gap:0.55rem;}
+  .rotulos li{display:flex;gap:0.7rem;align-items:flex-start;font-size:0.92rem;color:var(--ash);line-height:1.45;}
+  .rotulos b{color:var(--white);font-weight:700;}
+  .rotulos .bolinha{flex:0 0 auto;width:0.62rem;height:0.62rem;border-radius:50%;margin-top:0.42rem;box-shadow:0 0 0 3px rgba(255,255,255,0.06);}
+
+  .split-img.vert{max-width:430px;margin:0 auto;}
+  .hero-frame.vert{max-width:380px;}
+  .rotulos{list-style:none;padding:0;margin:1.1rem 0 0;display:grid;gap:0.55rem;}
+  .rotulos li{display:flex;gap:0.7rem;align-items:flex-start;font-size:0.92rem;color:var(--ash);line-height:1.45;}
+  .rotulos b{color:var(--white);font-weight:700;}
+  .rotulos .bolinha{flex:0 0 auto;width:0.62rem;height:0.62rem;border-radius:50%;margin-top:0.42rem;box-shadow:0 0 0 3px rgba(255,255,255,0.06);}
+  /* ---------- peças da página do genérico ---------- */
+  .puxe{display:inline-flex;align-items:center;gap:.45rem;font-size:.86rem;color:var(--mint);margin-bottom:.1rem;}
+  .puxe svg{width:17px;height:17px;}
+  .be{background:rgba(255,255,255,.045);border:1px solid rgba(177,166,246,.26);border-radius:22px;padding:1.6rem 1.4rem 1.3rem;}
+  .be-regua{position:relative;height:74px;margin:1.6rem 0 .4rem;}
+  .be-eixo{position:absolute;left:0;right:0;top:34px;height:6px;border-radius:99px;background:rgba(255,255,255,.12);}
+  .be-janela{position:absolute;top:18px;height:38px;border-radius:10px;background:rgba(0,255,170,.12);border:1px dashed rgba(0,255,170,.55);}
+  .be-ic{position:absolute;top:28px;height:18px;border-radius:99px;background:var(--cyan);transition:left .35s cubic-bezier(.22,1,.36,1),width .35s cubic-bezier(.22,1,.36,1),background .25s;}
+  .be-ic.fora{background:#ff6b8a;}
+  .be-ponto{position:absolute;top:22px;width:4px;height:30px;margin-left:-2px;border-radius:2px;background:var(--white);transition:left .35s cubic-bezier(.22,1,.36,1);}
+  .be-marca{position:absolute;top:58px;font-size:.76rem;color:var(--fog);transform:translateX(-50%);white-space:nowrap;}
+  .be-marca.lim{color:var(--mint);font-weight:700;}
+  .be-veredito{font-size:clamp(1.5rem,5vw,2.1rem);font-weight:700;margin-top:.6rem;}
+  .be-veredito.ok{color:var(--mint);} .be-veredito.nao{color:#ff8aa3;}
+  .be-frase{color:var(--ash);font-size:.97rem;line-height:1.55;margin-top:.5rem;min-height:3.2em;}
+  .be-frase b{color:var(--white);}
+  .be input[type=range]{width:100%;height:42px;accent-color:var(--cyan);cursor:grab;margin-top:.4rem;}
+  .be input[type=range]:focus-visible{outline:3px solid var(--mint);outline-offset:6px;border-radius:99px;}
+  .be-cenarios{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem;}
+  .be-cenarios button{font:inherit;font-size:.88rem;font-weight:600;color:var(--ash);background:rgba(255,255,255,.05);border:1px solid rgba(177,166,246,.3);border-radius:99px;padding:.5rem 1rem;cursor:pointer;}
+  .be-cenarios button[aria-pressed="true"]{background:var(--lilac);border-color:var(--lilac);color:#14124a;}
+  .be-cenarios button:focus-visible{outline:3px solid var(--mint);outline-offset:3px;}
+
+  .comp{display:grid;gap:.6rem;}
+  .comp-linha{display:grid;grid-template-columns:minmax(120px,.8fr) 1fr 1fr;gap:.8rem;align-items:start;background:rgba(255,255,255,.04);border:1px solid rgba(177,166,246,.18);border-radius:14px;padding:.9rem 1rem;}
+  .comp-linha.topo{background:none;border:none;padding:.2rem 1rem;font-size:.8rem;color:var(--fog);text-transform:uppercase;letter-spacing:.06em;font-weight:700;}
+  .comp-linha b{color:var(--white);}
+  .comp-linha span{color:var(--ash);font-size:.93rem;line-height:1.5;}
+  .comp-linha.alerta{border-color:#ffb86b;background:rgba(255,184,107,.07);}
+  @media(max-width:640px){.comp-linha{grid-template-columns:1fr;gap:.3rem;}.comp-linha.topo{display:none;}.comp-linha span::before{content:attr(data-r) ": ";color:var(--fog);font-weight:700;}}
+
+  .passos{list-style:none;counter-reset:p;display:grid;gap:.8rem;}
+  .passos li{counter-increment:p;position:relative;padding:1rem 1.1rem 1rem 3.4rem;background:rgba(255,255,255,.04);border:1px solid rgba(177,166,246,.18);border-radius:14px;color:var(--ash);line-height:1.55;font-size:.96rem;}
+  .passos li::before{content:counter(p);position:absolute;left:1rem;top:.95rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--lilac);color:#14124a;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.9rem;}
+  .passos b{color:var(--white);}
+  .alerta-dm2{background:rgba(255,184,107,.08);border:1px solid #ffb86b;border-radius:18px;padding:1.3rem 1.5rem;color:var(--ash);font-size:.97rem;line-height:1.6;}
+  .alerta-dm2 strong{color:#ffd29e;}
+</style>
+</head>
+<body>
+
+<div class="ambient">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+</div>
+<div id="progress"></div>
+
+<nav>
+  <div class="wrap">
+    <a class="back" href="index.html">&larr; voltar para o site</a>
+    <span class="crm">Dr. Gabriel Baptista · CRM-RJ 52-131692-3</span>
+  </div>
+</nav>
+
+<main>
+
+<section class="hero wrap">
+  <span class="eyebrow">Uma história de farmácia</span>
+  <h1><span class="word-reveal" id="heroTitle"></span></h1>
+  <p class="body-copy">Meu nome é Cláudia, tenho 54 anos e não entendo nada de remédio. Mas um dia, no balcão da farmácia, eu fiquei com uma dúvida que talvez seja a sua também. Vou te contar o que eu descobri, do meu jeito.</p>
+  <p class="body-copy" style="margin-top:.8rem;font-size:.85rem;color:var(--fog);">A Cláudia é uma personagem criada para explicar o assunto. Os números e as fontes são reais e estão no fim da página.</p>
+  <figure class="hero-frame vert" style="margin-left:auto;margin-right:auto;">
+    <img src="img/generico/canetas.webp" alt="Ilustração de canetas de aplicação de semaglutida" width="860" height="1290" fetchpriority="high" decoding="async" style="display:block;">
+  </figure>
+</section>
+
+<section class="wrap">
+  <div class="split">
+    <div class="reveal">
+      <span class="eyebrow">Capítulo 1</span>
+      <h2 style="margin-bottom:1rem;">A conta que não fechava</h2>
+      <p class="body-copy">A caneta que eu uso custava caro. O preço máximo do Ozempic, pela tabela oficial do governo, chega a <strong>R$ 1.299,70</strong>, e na farmácia eu pagava perto de R$ 800.</p>
+      <p class="body-copy" style="margin-top:1rem;">Aí apareceu a semaglutida feita aqui no Brasil, o Ozivy, da EMS, <strong>a partir de R$ 452</strong>. A fabricante ainda anunciou um desconto de R$ 287 por mês nos três primeiros meses.</p>
+      <p class="body-copy" style="margin-top:1rem;">Quase a metade do preço. E a primeira coisa que eu pensei foi: <strong>"se é tão mais barato, deve ser mais fraco"</strong>.</p>
+      <p class="body-copy" style="margin-top:.8rem;font-size:.85rem;color:var(--fog);">Preço muda com o tempo e de farmácia para farmácia. Esses são os valores publicados em 2026.</p>
+    </div>
+    <div class="split-img vert reveal"><img src="img/generico/3-farmacia-duas-canetas.webp" alt="Mãos comparando duas canetas de cores diferentes no balcão de uma farmácia, com pilhas de moedas de alturas diferentes" width="860" height="1146" loading="lazy" decoding="async"></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="split inv">
+    <div class="reveal">
+      <span class="eyebrow">Capítulo 2</span>
+      <h2 style="margin-bottom:1rem;">Por dentro, a mesma coisa</h2>
+      <p class="body-copy">Perguntei para o farmacêutico. Ele me explicou que o que faz efeito é a substância, e a substância das duas é a mesma: <strong>semaglutida</strong>.</p>
+      <p class="body-copy" style="margin-top:1rem;">Ela imita um hormônio que o nosso intestino produz depois que a gente come, e que avisa o cérebro que já chega. As duas são caneta, e as duas são aplicadas uma vez por semana.</p>
+      <p class="body-copy" style="margin-top:1rem;">O que muda é a marca, a embalagem e o preço. Fiquei mais calma, mas ainda desconfiada. Como é que alguém garante que funciona igual?</p>
+    </div>
+    <div class="split-img vert reveal"><img src="img/generico/4-mesma-molecula.webp" alt="Duas canetas de cores diferentes com a mesma molécula luminosa saindo de cada uma" width="860" height="1146" loading="lazy" decoding="async"></div>
+  </div>
+</section>
+
+<section class="wrap" style="padding-top:1rem;">
+  <div class="alerta-dm2 reveal">
+    <strong>⚠️ Uma coisa que eu quase não percebi.</strong> Ser a mesma substância não quer dizer que serve para a mesma coisa. Cada marca e cada dose tem a sua indicação aprovada pela Anvisa, e ela está escrita na bula. Confira a sua. E quem decide se ela serve para você é o seu médico, na consulta.
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="split">
+    <div class="reveal">
+      <span class="eyebrow">Capítulo 3</span>
+      <h2 style="margin-bottom:1rem;">As pessoas que testam antes da gente</h2>
+      <p class="body-copy">Essa parte eu achei bonita. Antes de um remédio desses ser vendido, um grupo de <strong>voluntários saudáveis</strong> toma os dois: num dia, a versão nova, e em outro dia, a original.</p>
+      <p class="body-copy" style="margin-top:1rem;">Depois de cada dose, eles tiram sangue várias vezes, ao longo de horas, para ver quanto remédio está circulando no corpo e em que velocidade ele chega.</p>
+      <p class="body-copy" style="margin-top:1rem;">Como a mesma pessoa toma os dois, a comparação é justa: é ela com ela mesma. Isso tem nome, <strong>estudo de bioequivalência</strong>, e é a Anvisa que define as regras.</p>
+    </div>
+    <div class="split-img vert reveal"><img src="img/generico/5-voluntarios-coleta.webp" alt="Braço de um voluntário em poltrona clínica com tubos de coleta de sangue ao lado" width="860" height="1146" loading="lazy" decoding="async"></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="split inv">
+    <div class="reveal">
+      <span class="eyebrow">Capítulo 4</span>
+      <h2 style="margin-bottom:1rem;">Duas montanhas quase iguais</h2>
+      <p class="body-copy">Com o sangue de todo mundo, eles desenham um gráfico que parece uma montanha: o remédio sobe, chega num pico e vai descendo.</p>
+      <p class="body-copy" style="margin-top:1rem;">Eles olham duas coisas: <strong>a altura do pico</strong> e <strong>o tamanho da montanha inteira</strong>, que é o total que o corpo absorveu. Se a montanha da versão nova ficar praticamente em cima da montanha da original, ela age igual.</p>
+      <p class="body-copy" style="margin-top:1rem;">Só que "praticamente" tem regra. E essa regra me assustou no começo.</p>
+    </div>
+    <div class="split-img vert reveal"><img src="img/generico/6-curvas-iguais.webp" alt="Duas curvas luminosas quase sobrepostas sobre a silhueta de um corpo humano" width="860" height="1146" loading="lazy" decoding="async"></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="section-head reveal">
+    <span class="eyebrow">Capítulo 5</span>
+    <h2>O susto dos 80%</h2>
+    <p class="body-copy" style="margin-top:1rem;">Eu li em algum lugar que o resultado pode ficar entre <strong>80% e 125%</strong> do original. Pensei logo: então pode vir 20% mais fraco? <strong>Não pode.</strong> Mexa no teste abaixo que você entende rapidinho.</p>
+  </div>
+</section>
+
+<section class="wrap" style="padding-top:0;">
+  <div class="be reveal">
+    <span class="puxe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7L4 12l4 5M16 7l4 5-4 5"/></svg> arraste e veja se passaria</span>
+    <h3 style="font-size:1.25rem;margin-top:.4rem;">Ele seria aprovado?</h3>
+    <p class="be-frase" style="min-height:0;">A faixa verde é o que a Anvisa aceita. A barra azul é o resultado do estudo junto com a margem de erro dele. Para ser aprovado, <b>a barra inteira</b> tem que caber na faixa verde, não só o meio dela.</p>
+    <div class="be-regua" aria-hidden="true">
+      <div class="be-eixo"></div>
+      <div class="be-janela" id="beJanela"></div>
+      <div class="be-ic" id="beIc"></div>
+      <div class="be-ponto" id="bePonto"></div>
+      <span class="be-marca" id="bm70">70%</span>
+      <span class="be-marca lim" id="bm80">80%</span>
+      <span class="be-marca" id="bm100">100%</span>
+      <span class="be-marca lim" id="bm125">125%</span>
+      <span class="be-marca" id="bm140">140%</span>
+    </div>
+    <label for="beRange" style="position:absolute;left:-9999px;">Resultado médio da versão nova em relação ao original</label>
+    <input type="range" id="beRange" min="75" max="130" step="1" value="98" aria-describedby="beFrase">
+    <div class="be-cenarios" role="group" aria-label="Precisão do estudo">
+      <button type="button" data-larg="6" aria-pressed="true">Estudo caprichado</button>
+      <button type="button" data-larg="16" aria-pressed="false">Estudo bagunçado</button>
+    </div>
+    <div class="be-veredito ok" id="beVeredito" aria-live="polite">Aprovado</div>
+    <p class="be-frase" id="beFrase"></p>
+    <p style="font-size:.76rem;color:var(--fog);margin-top:.9rem;line-height:1.5;">Simulação para aprender, com números ilustrativos. A regra de verdade está na norma da Anvisa (RDC 742/2022): o intervalo de confiança de 90% da comparação, para o pico e para o total absorvido, precisa ficar entre 80% e 125%.</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <p class="body-copy reveal">Brincando com isso eu entendi. Como a barra inteira tem que caber, <strong>o resultado do meio precisa ficar bem perto de 100%</strong>, e o estudo precisa ser bem feito. Aperte "estudo bagunçado" e veja: até um remédio com média de 100% pode ser reprovado.</p>
+  <p class="body-copy reveal" style="margin-top:1rem;">Ou seja, os 80% não são um desconto no remédio. São a régua que o estudo inteiro tem que respeitar.</p>
+</section>
+
+<section class="wrap">
+  <div class="split">
+    <div class="reveal">
+      <span class="eyebrow">Capítulo 6</span>
+      <h2 style="margin-bottom:1rem;">O que eu fiz no fim</h2>
+      <p class="body-copy">Saí da farmácia mais tranquila sobre o remédio. Mas não troquei sozinha.</p>
+      <p class="body-copy" style="margin-top:1rem;">Levei a dúvida para a consulta. Porque a dose, a indicação, os meus exames e o meu acompanhamento são só meus, e é isso que decide qual caneta faz sentido para mim.</p>
+    </div>
+    <div class="split-img vert reveal"><img src="img/generico/7-consulta-conversa.webp" alt="Mesa de consultório com uma caneta de aplicação e um exame entre médico e paciente" width="860" height="1146" loading="lazy" decoding="async"></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="nota-escopo reveal">
+    <strong>Para ser honesta com você.</strong> Os detalhes do estudo do próprio Ozivy (quantos voluntários, quais resultados) não foram publicados. O que é público é o registro na Anvisa. Por isso esta página conta o que a Anvisa exige, e não o que esse estudo mostrou. As notícias também divergem sobre a categoria exata dele: a semaglutida é um peptídeo, um tipo de molécula com regras próprias de registro, e por isso nem sempre ela é chamada de genérico. A palavra final está no registro da Anvisa.
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="cta-box reveal">
+    <h2>Ficou com a mesma dúvida da Cláudia?</h2>
+    <p>Nada nesta página é receita. Traga a sua caneta, a sua bula e os seus exames, e a gente decide junto o que faz sentido para você.</p>
+    <p style="margin-top:1rem;"><a class="pill" href="index.html">Agendar uma consulta</a></p>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 style="font-size:1.1rem;margin-bottom:0.8rem;" class="reveal">Referências</h2>
+  <ul class="ref reveal">
+    <li>Agência Nacional de Vigilância Sanitária (Anvisa). Resolução da Diretoria Colegiada RDC nº 742/2022 — critérios de estudos de biodisponibilidade relativa e bioequivalência (substituiu a RE nº 1.170/2006)</li>
+    <li>Anvisa — registro e indicações aprovadas da semaglutida da EMS (Ozivy), 2026</li>
+    <li>Câmara de Regulação do Mercado de Medicamentos (CMED) — lista de preços máximos ao consumidor, semaglutida (Ozempic)</li>
+    <li>EMS — anúncio de lançamento e programa Vida + Leve, 2026</li>
+    <li>InfoMoney, 2026 — preços praticados de semaglutida no varejo</li>
+  </ul>
+</section>
+</main>
+
+<footer>Dr. Gabriel Baptista · CRM-RJ 52-131692-3</footer>
+
+<script>
+  // titulo do hero, palavra por palavra
+  (function(){
+    var titulo = "O mais barato é mais fraco?";
+    var host = document.getElementById('heroTitle');
+    titulo.split(' ').forEach(function(palavra, i){
+      var span = document.createElement('span');
+      span.className = 'w';
+      span.style.transitionDelay = (i*0.05) + 's';
+      span.textContent = palavra + ' ';
+      host.appendChild(span);
+    });
+  })();
+
+  // reveal ao rolar
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.15});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+    var ioWord = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); ioWord.unobserve(e.target); }
+      });
+    }, {threshold:0.4});
+    document.querySelectorAll('.word-reveal').forEach(function(el){ ioWord.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal, .word-reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // parallax leve nas imagens dos blocos split
+  (function(){
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var mul = reduced ? 0 : 1;
+    var els = Array.prototype.slice.call(document.querySelectorAll('.parallax'));
+    function update(){
+      for (var i=0;i<els.length;i++){
+        var el = els[i];
+        var speed = parseFloat(el.getAttribute('data-speed')) || 0.05;
+        var rect = el.getBoundingClientRect();
+        var centerOffset = (rect.top + rect.height/2) - window.innerHeight/2;
+        var shift = Math.max(-40, Math.min(40, -centerOffset*speed*mul));
+        el.style.transform = 'translateY(' + shift.toFixed(1) + 'px) scale(1.08)';
+      }
+      requestAnimationFrame(update);
+    }
+    update();
+  })();
+
+  // barra de progresso de leitura
+  (function(){
+    var bar = document.getElementById('progress');
+    function update(){
+      var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      var pct = Math.min(100, (window.scrollY / max) * 100);
+      bar.style.width = pct + '%';
+    }
+    window.addEventListener('scroll', update, {passive:true});
+    window.addEventListener('resize', update);
+    update();
+  })();
+
+  /* ---------- simulador de bioequivalencia ---------- */
+  (function(){
+    var MIN=65, MAX=145;
+    function pos(v){ var lv=Math.log(v), a=Math.log(MIN), b=Math.log(MAX); return ((lv-a)/(b-a)*100); }
+    var r=document.getElementById('beRange'); if(!r) return;
+    var ic=document.getElementById('beIc'), pt=document.getElementById('bePonto'), jan=document.getElementById('beJanela'),
+        ver=document.getElementById('beVeredito'), fr=document.getElementById('beFrase'),
+        bts=document.querySelectorAll('.be-cenarios button'), larg=6;
+    jan.style.left=pos(80)+'%'; jan.style.width=(pos(125)-pos(80))+'%';
+    [70,80,100,125,140].forEach(function(v){ document.getElementById('bm'+v).style.left=pos(v)+'%'; });
+    function pinta(){
+      var m=+r.value, f=1+larg/100, lo=m/f, hi=m*f, ok=(lo>=80 && hi<=125);
+      ic.style.left=pos(lo)+'%'; ic.style.width=(pos(hi)-pos(lo))+'%'; pt.style.left=pos(m)+'%';
+      ic.classList.toggle('fora',!ok);
+      ver.textContent= ok ? 'Aprovado' : 'Reprovado';
+      ver.className='be-veredito '+(ok?'ok':'nao');
+      var t='No meio, <b>'+m+'%</b> do original. Com a margem de erro, de '+Math.round(lo)+'% a '+Math.round(hi)+'%. ';
+      if(ok) t+= 'Coube tudo na faixa verde: <b>a Anvisa aceitaria</b>.';
+      else if(m>=90 && m<=111) t+= 'O meio até está bom, mas a <b>margem de erro é grande demais</b> e a barra sai da faixa. Reprovado.';
+      else t+= 'A barra sai da faixa: <b>esse remédio não seria registrado</b>.';
+      fr.innerHTML=t;
+      r.setAttribute('aria-valuetext', m+' por cento do original, '+(ok?'aprovado':'reprovado'));
+    }
+    r.addEventListener('input',pinta);
+    Array.prototype.forEach.call(bts,function(b){ b.addEventListener('click',function(){
+      larg=+b.getAttribute('data-larg');
+      Array.prototype.forEach.call(bts,function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); });
+      pinta(); }); });
+    pinta();
+  })();
+</script>
+</body>
+</html>
